@@ -127,6 +127,64 @@ function TopHeadlineBeat({
   );
 }
 
+function WinPopBadge({
+  frame,
+  fps,
+  startFrame,
+  durationFrames,
+  title,
+  top,
+}: {
+  frame: number;
+  fps: number;
+  startFrame: number;
+  durationFrames: number;
+  title: string;
+  top: number;
+}) {
+  const local = frame - startFrame;
+  if (local < 0 || local > durationFrames) return null;
+
+  const enter = spring({
+    fps,
+    frame: local,
+    config: { damping: 12, stiffness: 210 },
+  });
+  const exit = interpolate(
+    local,
+    [durationFrames - 9, durationFrames],
+    [1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top,
+        left: 58,
+        transform: `translateX(${(1 - enter) * -50}px) scale(${0.86 + enter * 0.14})`,
+        opacity: enter * exit,
+        padding: "14px 26px",
+        borderRadius: 20,
+        background: "rgba(8, 14, 20, 0.92)",
+        border: "2px solid #10b981",
+        boxShadow: "0 18px 46px rgba(0,0,0,0.72), 0 0 32px rgba(16,185,129,0.35)",
+        color: "#ffffff",
+        fontFamily:
+          'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif',
+        fontSize: 34,
+        fontWeight: 900,
+        letterSpacing: "-0.02em",
+        whiteSpace: "nowrap",
+        zIndex: 30,
+      }}
+    >
+      {title}
+    </div>
+  );
+}
+
 /**
  * B1 Layout: Top-third kinetic headline + bottom-anchored phone frame visible
  * from frame 1 (no separate intro title screen). Supports both "works-in-sim"
@@ -173,11 +231,10 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   const screenAspect = plateWidth / plateHeight;
   const screenW = 548;
   const screenH = Math.round(screenW / screenAspect);
-  const statusBarH = 38;
 
   // Phone anchored in the lower-middle safe zone (above bottom 380px social UI)
   const phoneScale = 1 - outroProgress * 0.16 + tapBounce * 0.01;
-  const phoneTop = interpolate(phoneEnter, [0, 1], [470, 425]) - outroProgress * 195;
+  const phoneTop = interpolate(phoneEnter, [0, 1], [470, 445]) - outroProgress * 195;
 
   const tapEvents = events.filter((e) => e.type === "tap");
   const scrollEvents = events.filter((e) => e.type === "scroll");
@@ -191,23 +248,33 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
       ? {
           b1Eyebrow: "Off-Season",
           b1Line1: "Winter doesn't stop your game.",
-          b1Line2: "Works in the sim too",
-          b2Eyebrow: "X-Golf Ready",
+          b1Line2: "Perfect for the sim.",
+          b2Eyebrow: undefined,
           b2Line1: "Stack wins all off-season.",
           b2Line2: "Every pure strike counts",
           b3Eyebrow: "Capture Momentum",
-          b3Line1: "Carry your best swings into spring.",
+          b3Line1: "Carry your best swings into your next season.",
+          b3Line2: undefined,
         }
       : {
           b1Eyebrow: "Simulator Mode",
-          b1Line1: "Works in the sim too.",
-          b1Line2: "Pick X-Golf in seconds",
+          b1Line1: "Perfect for the sim",
+          b1Line2: "at home or at a venue.",
           b2Eyebrow: "Small Wins",
           b2Line1: "Log every good shot.",
           b2Line2: "Indoors or on the course",
-          b3Eyebrow: "Hole 2",
-          b3Line1: "Capture your shining moments.",
+          b3Eyebrow: undefined,
+          b3Line1: "Capture your shining moments",
+          b3Line2: "no matter where you play.",
         };
+
+  const winTaps = tapEvents.filter(
+    (e) =>
+      e.label?.includes("Solid Contact") ||
+      e.label?.includes("Hit My Target") ||
+      e.label?.includes("Fairway Hit") ||
+      e.label?.includes("No 3-Putt"),
+  );
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#060d11", overflow: "hidden" }}>
@@ -278,8 +345,22 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         durationFrames={Math.max(85, outroStart - hole2Frame - 8)}
         eyebrow={copy.b3Eyebrow}
         line1={copy.b3Line1}
+        line2={copy.b3Line2}
         accent="#ac2bfb"
       />
+
+      {/* Excitement callout pops synced to win taps */}
+      {winTaps.map((ev, idx) => (
+        <WinPopBadge
+          key={`sim-win-pop-${idx}`}
+          frame={frame}
+          fps={fps}
+          startFrame={Math.round(ev.sec * fps) + 2}
+          durationFrames={68}
+          title={`+${idx + 1} Win Logged`}
+          top={idx % 2 === 0 ? 455 : 550}
+        />
+      ))}
 
       {/* Bottom-anchored Phone Frame visible from frame 1 */}
       <div
@@ -307,67 +388,66 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           style={{
             position: "relative",
             boxSizing: "border-box",
-            width: screenW + 22,
-            height: screenH + statusBarH + 22,
-            padding: 11,
-            borderRadius: 50,
+            width: screenW + 24,
+            height: screenH + 24,
+            padding: 12,
+            borderRadius: 56,
             background: "linear-gradient(155deg, #323e4a 0%, #10161d 48%, #222c36 100%)",
             border: "1.5px solid rgba(255, 255, 255, 0.22)",
             boxShadow:
-              "0 40px 100px rgba(0,0,0,0.78), inset 0 0 0 1px rgba(255,255,255,0.08)",
+              "0 44px 110px rgba(0,0,0,0.78), inset 0 0 0 1px rgba(255,255,255,0.08)",
           }}
         >
+          {/* Side hardware buttons */}
+          <div
+            style={{
+              position: "absolute",
+              right: -4,
+              top: 200,
+              width: 4,
+              height: 76,
+              borderRadius: "0 4px 4px 0",
+              background: "#384552",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: -4,
+              top: 165,
+              width: 4,
+              height: 46,
+              borderRadius: "4px 0 0 4px",
+              background: "#384552",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: -4,
+              top: 225,
+              width: 4,
+              height: 46,
+              borderRadius: "4px 0 0 4px",
+              background: "#384552",
+            }}
+          />
+
           <div
             style={{
               width: screenW,
-              height: screenH + statusBarH,
-              borderRadius: 40,
+              height: screenH,
+              borderRadius: 44,
               overflow: "hidden",
               background: "#0b1117",
               transform: "translateZ(0)",
               WebkitMaskImage: "-webkit-radial-gradient(white, black)",
-              display: "flex",
-              flexDirection: "column",
             }}
           >
-            <div
-              style={{
-                height: statusBarH,
-                flexShrink: 0,
-                background: "#0b1117",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "0 24px",
-                position: "relative",
-                fontFamily:
-                  'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif',
-                fontSize: 14,
-                fontWeight: 700,
-                color: "rgba(255,255,255,0.9)",
-              }}
-            >
-              <span>9:41</span>
-              <div
-                style={{
-                  position: "absolute",
-                  left: "50%",
-                  top: 8,
-                  transform: "translateX(-50%)",
-                  width: 98,
-                  height: 22,
-                  borderRadius: 999,
-                  background: "#000000",
-                }}
-              />
-              <span style={{ fontSize: 12, letterSpacing: "0.04em" }}>5G 100%</span>
-            </div>
-            <div style={{ width: screenW, height: screenH, overflow: "hidden" }}>
-              <OffthreadVideo
-                src={staticFile(plateFile)}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </div>
+            <OffthreadVideo
+              src={staticFile(plateFile)}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
           </div>
         </div>
       </div>

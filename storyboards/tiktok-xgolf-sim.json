@@ -4,9 +4,9 @@
   "cleanInProgressRounds": true,
   "ensureSimVenue": {
     "name": "X-Golf",
-    "city": "",
-    "region": "",
-    "latitude": 41.2403,
+    "city": "Sometown",
+    "region": "OH",
+    "latitude": 41.31566,
     "longitude": -81.4407
   },
   "geolocation": {
