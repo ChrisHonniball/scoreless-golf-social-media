@@ -184,6 +184,7 @@ async function main() {
 
     for (const [i, step] of storyboard.steps.entries()) {
       const nowSec = () => (recordStartMs ? (Date.now() - recordStartMs) / 1000 : 0);
+      const curFrameIdx = () => Math.max(0, frames.length - 1);
 
       if (step.action === "goto") {
         await page.goto(step.path, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -192,7 +193,7 @@ async function main() {
           recordStartMs = Date.now();
           await startRecording();
         }
-        events.push({ type: "goto", path: step.path, sec: nowSec() });
+        events.push({ type: "goto", path: step.path, sec: nowSec(), frameIdx: curFrameIdx() });
         await page.waitForTimeout(step.wait ?? 800);
       } else {
         if (!recordStartMs) recordStartMs = Date.now();
@@ -211,7 +212,7 @@ async function main() {
               deltaY = box.y + box.height / 2 - vp.viewport.height * 0.5;
             }
           }
-          events.push({ type: "scroll", sec: nowSec(), deltaY });
+          events.push({ type: "scroll", sec: nowSec(), frameIdx: curFrameIdx(), deltaY });
           await dragScroll(page, deltaY, step.durationMs ?? 520);
           await page.waitForTimeout(step.wait ?? 400);
         } else if (step.action === "tap") {
@@ -224,7 +225,7 @@ async function main() {
           const outOfView = box.y < 70 || box.y + box.height > vp.viewport.height - 90;
           if (outOfView) {
             const deltaY = box.y + box.height / 2 - vp.viewport.height * 0.5;
-            events.push({ type: "scroll", sec: nowSec(), deltaY });
+            events.push({ type: "scroll", sec: nowSec(), frameIdx: curFrameIdx(), deltaY });
             await dragScroll(page, deltaY, 520);
             box = await loc.boundingBox();
             if (!box) throw new Error(`Target lost bounding box after scroll`);
@@ -244,14 +245,15 @@ async function main() {
           }
 
           await moveTapTo(page, cx, cy, step.glideMs ?? 420);
+          await pulseTap(page, step.pressMs ?? 190);
           events.push({
             type: "tap",
             sec: nowSec(),
+            frameIdx: curFrameIdx(),
             label: step.label ?? (typeof step.target === "string" ? step.target : step.target.name ?? "tap"),
             xNorm: cx / vp.viewport.width,
             yNorm: cy / vp.viewport.height,
           });
-          await pulseTap(page, step.pressMs ?? 190);
 
           if (step.waitForUrl) {
             await Promise.all([
@@ -259,7 +261,7 @@ async function main() {
               loc.click({ force: true }),
             ]);
             await page.waitForLoadState("load").catch(() => {});
-            events.push({ type: "navigate", sec: nowSec(), url: page.url() });
+            events.push({ type: "navigate", sec: nowSec(), frameIdx: curFrameIdx(), url: page.url() });
           } else {
             await loc.click({ force: true });
           }
@@ -272,8 +274,18 @@ async function main() {
           await loc.waitFor({ state: "visible", timeout: 15_000 });
           const box = await loc.boundingBox();
           if (box) {
-            await moveTapTo(page, box.x + box.width / 2, box.y + box.height / 2, 480);
+            const cx = box.x + box.width / 2;
+            const cy = box.y + box.height / 2;
+            await moveTapTo(page, cx, cy, 480);
             await pulseTap(page, 200);
+            events.push({
+              type: "tap",
+              sec: nowSec(),
+              frameIdx: curFrameIdx(),
+              label: step.label ?? (typeof step.target === "string" ? step.target : step.target.name ?? "type"),
+              xNorm: cx / vp.viewport.width,
+              yNorm: cy / vp.viewport.height,
+            });
             await loc.click();
             await releaseTap(page);
             await hideTap(page);
@@ -297,7 +309,7 @@ async function main() {
     console.log(`Captured ${frames.length} lossless PNG frames`);
     console.log(`Rendering ${preset} (${theme}) -> ${outMp4Path}…`);
 
-    await renderMp4FromFrames({
+    const { frameTimesSec } = await renderMp4FromFrames({
       frames,
       outMp4Path,
       preset,
@@ -307,10 +319,18 @@ async function main() {
       srcSize: vp.srcSize,
     });
 
+    const syncedEvents = events.map(({ frameIdx, ...rest }) => ({
+      ...rest,
+      sec:
+        typeof frameIdx === "number" && frameTimesSec[frameIdx] !== undefined
+          ? Number(frameTimesSec[frameIdx].toFixed(3))
+          : rest.sec,
+    }));
+
     const eventsPath = outMp4Path.replace(/\.mp4$/i, ".events.json");
     await fs.writeFile(
       eventsPath,
-      JSON.stringify({ preset, theme, fps, events }, null, 2),
+      JSON.stringify({ preset, theme, fps, events: syncedEvents }, null, 2),
     );
     console.log(`Done: ${outMp4Path} (events: ${eventsPath})`);
   } finally {

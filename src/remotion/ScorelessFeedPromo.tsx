@@ -335,7 +335,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
             key={`tap-sfx-${idx}`}
             from={HOOK_FRAMES + Math.round(ev.sec * fps)}
           >
-            <Audio src={staticFile(isWin ? "sfx/win.wav" : "sfx/tap.wav")} volume={isWin ? 0.65 : 0.7} />
+            <Audio src={staticFile(isWin ? "sfx/win.wav" : "sfx/tap.wav")} volume={isWin ? 0.78 : 0.92} />
           </Sequence>
         );
       })}

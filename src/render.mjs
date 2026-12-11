@@ -73,12 +73,16 @@ export async function renderMp4FromFrames({
 
   try {
     const lines = [];
+    const frameTimesSec = [];
+    let t = 0;
     for (let i = 0; i < frames.length; i++) {
       const f = frames[i];
+      frameTimesSec.push(t);
       const dur =
         i < frames.length - 1
           ? Math.max(0.01, frames[i + 1].timestampSec - f.timestampSec)
           : 0.35;
+      t += dur;
       lines.push(`file '${f.file.replace(/'/g, "'\\''")}'`);
       lines.push(`duration ${dur.toFixed(6)}`);
     }
@@ -123,6 +127,7 @@ export async function renderMp4FromFrames({
     ];
 
     await execFileAsync("ffmpeg", args, { maxBuffer: 20 * 1024 * 1024 });
+    return { frameTimesSec };
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }

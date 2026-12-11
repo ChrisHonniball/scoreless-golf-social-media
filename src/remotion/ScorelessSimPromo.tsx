@@ -338,7 +338,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           ev.label?.includes("3-Putt");
         return (
           <Sequence key={`tap-sfx-${idx}`} from={Math.round((ev.sec / playbackRate) * fps)}>
-            <Audio src={staticFile(isWin ? "sfx/win.wav" : "sfx/tap.wav")} volume={isWin ? 0.65 : 0.7} />
+            <Audio src={staticFile(isWin ? "sfx/win.wav" : "sfx/tap.wav")} volume={isWin ? 0.78 : 0.92} />
           </Sequence>
         );
       })}
