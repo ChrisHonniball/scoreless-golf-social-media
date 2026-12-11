@@ -17,12 +17,10 @@ import { renderMp4FromFrames } from "./render.mjs";
 import { resetInProgressRounds } from "./reset-in-progress.mjs";
 import {
   dragScroll,
-  hideCallout,
   hideTap,
   moveTapTo,
   pulseTap,
   releaseTap,
-  showCallout,
   TAP_INIT_SCRIPT,
 } from "./tap-overlay.mjs";
 
@@ -35,7 +33,6 @@ function parseArgs(argv) {
     baseUrl: null,
     appDir: null,
     preset: null,
-    noCallouts: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -43,15 +40,22 @@ function parseArgs(argv) {
     else if (a === "--base-url") args.baseUrl = argv[++i];
     else if (a === "--app-dir") args.appDir = argv[++i];
     else if (a === "--preset") args.preset = argv[++i];
-    else if (a === "--no-callouts") args.noCallouts = true;
     else if (!a.startsWith("-") && !args.storyboard) args.storyboard = a;
   }
   if (!args.storyboard) {
-    throw new Error(
-      "Usage: node src/record.mjs <storyboard.json> [--preset <name>] [--no-callouts]",
-    );
+    throw new Error("Usage: node src/record.mjs <storyboard.json> [--preset <name>]");
   }
   return args;
+}
+
+/** Deterministic small human offset within the inner 35% of a target box. */
+function humanTapOffset(box, seed) {
+  const rx = Math.sin(seed * 12.9898 + 1.23) * 0.5;
+  const ry = Math.cos(seed * 78.233 + 4.56) * 0.5;
+  return {
+    cx: box.x + box.width * (0.5 + rx * 0.28),
+    cy: box.y + box.height * (0.5 + ry * 0.22),
+  };
 }
 
 function resolveLocator(page, target) {
@@ -84,6 +88,7 @@ async function main() {
   const tmpFramesDir = await fs.mkdtemp(path.join(os.tmpdir(), "sg-social-frames-"));
 
   const browser = await chromium.launch({
+    channel: process.env.PW_CHROME_PATH ? undefined : "chromium",
     executablePath: process.env.PW_CHROME_PATH || undefined,
   });
 
@@ -162,36 +167,27 @@ async function main() {
       });
     };
 
-    const recordStartMs = Date.now();
+    let recordStartMs = 0;
     const zoomCues = [];
+    const events = [];
 
     for (const [i, step] of storyboard.steps.entries()) {
-      const nowSec = () => (Date.now() - recordStartMs) / 1000;
+      const nowSec = () => (recordStartMs ? (Date.now() - recordStartMs) / 1000 : 0);
 
       if (step.action === "goto") {
         await page.goto(step.path, { waitUntil: "domcontentloaded", timeout: 60_000 });
         if (i === 0) {
           await page.waitForTimeout(300);
+          recordStartMs = Date.now();
           await startRecording();
         }
+        events.push({ type: "goto", path: step.path, sec: nowSec() });
         await page.waitForTimeout(step.wait ?? 800);
       } else {
+        if (!recordStartMs) recordStartMs = Date.now();
         await startRecording();
         if (step.action === "pause") {
           await page.waitForTimeout(step.ms ?? 800);
-        } else if (step.action === "callout") {
-          if (!cli.noCallouts) {
-            await showCallout(page, {
-              text: step.text,
-              subtext: step.subtext ?? "",
-              position: step.position ?? "top",
-              durationMs: step.durationMs ?? 2200,
-            });
-          }
-          if (step.wait) await page.waitForTimeout(step.wait);
-        } else if (step.action === "hideCallout") {
-          await hideCallout(page);
-          if (step.wait) await page.waitForTimeout(step.wait);
         } else if (step.action === "hideTap") {
           await hideTap(page);
           await page.waitForTimeout(step.ms ?? 250);
@@ -204,8 +200,9 @@ async function main() {
               deltaY = box.y + box.height / 2 - vp.viewport.height * 0.5;
             }
           }
-          await dragScroll(page, deltaY, step.durationMs ?? 550);
-          await page.waitForTimeout(step.wait ?? 450);
+          events.push({ type: "scroll", sec: nowSec(), deltaY });
+          await dragScroll(page, deltaY, step.durationMs ?? 520);
+          await page.waitForTimeout(step.wait ?? 400);
         } else if (step.action === "tap") {
           const loc = resolveLocator(page, step.target);
           await loc.waitFor({ state: "visible", timeout: 15_000 });
@@ -216,13 +213,13 @@ async function main() {
           const outOfView = box.y < 70 || box.y + box.height > vp.viewport.height - 90;
           if (outOfView) {
             const deltaY = box.y + box.height / 2 - vp.viewport.height * 0.5;
+            events.push({ type: "scroll", sec: nowSec(), deltaY });
             await dragScroll(page, deltaY, 520);
             box = await loc.boundingBox();
             if (!box) throw new Error(`Target lost bounding box after scroll`);
           }
 
-          const cx = box.x + box.width / 2;
-          const cy = box.y + box.height / 2;
+          const { cx, cy } = humanTapOffset(box, i + 1);
 
           if (step.zoom) {
             const startSec = nowSec();
@@ -235,8 +232,15 @@ async function main() {
             });
           }
 
-          await moveTapTo(page, cx, cy, step.glideMs ?? 520);
-          await pulseTap(page, step.pressMs ?? 240);
+          await moveTapTo(page, cx, cy, step.glideMs ?? 420);
+          events.push({
+            type: "tap",
+            sec: nowSec(),
+            label: step.label ?? (typeof step.target === "string" ? step.target : step.target.name ?? "tap"),
+            xNorm: cx / vp.viewport.width,
+            yNorm: cy / vp.viewport.height,
+          });
+          await pulseTap(page, step.pressMs ?? 190);
 
           if (step.waitForUrl) {
             await Promise.all([
@@ -244,13 +248,14 @@ async function main() {
               loc.click({ force: true }),
             ]);
             await page.waitForLoadState("load").catch(() => {});
+            events.push({ type: "navigate", sec: nowSec(), url: page.url() });
           } else {
             await loc.click({ force: true });
           }
 
           await releaseTap(page);
           if (!step.keepTap) await hideTap(page);
-          await page.waitForTimeout(step.holdAfter ?? 550);
+          await page.waitForTimeout(step.holdAfter ?? 480);
         } else if (step.action === "type") {
           const loc = resolveLocator(page, step.target);
           await loc.waitFor({ state: "visible", timeout: 15_000 });
@@ -291,7 +296,12 @@ async function main() {
       srcSize: vp.srcSize,
     });
 
-    console.log(`Done: ${outMp4Path}`);
+    const eventsPath = outMp4Path.replace(/\.mp4$/i, ".events.json");
+    await fs.writeFile(
+      eventsPath,
+      JSON.stringify({ preset, theme, fps, events }, null, 2),
+    );
+    console.log(`Done: ${outMp4Path} (events: ${eventsPath})`);
   } finally {
     await browser.close();
     await fs.rm(tmpFramesDir, { recursive: true, force: true });
