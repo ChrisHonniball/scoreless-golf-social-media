@@ -25,6 +25,7 @@ export type ScorelessSimPromoProps = {
   events: PromoEvent[];
   variant?: SimPromoVariant;
   copyPreset?: string;
+  isFeed?: boolean;
 };
 
 const OUTRO_FRAMES = 75;
@@ -38,6 +39,7 @@ function TopHeadlineBeat({
   line1,
   line2,
   accent = "#10b981",
+  isFeed = false,
 }: {
   frame: number;
   fps: number;
@@ -47,6 +49,7 @@ function TopHeadlineBeat({
   line1: string;
   line2?: string;
   accent?: string;
+  isFeed?: boolean;
 }) {
   const local = frame - startFrame;
   if (local < 0 || local > durationFrames) return null;
@@ -67,7 +70,7 @@ function TopHeadlineBeat({
     <div
       style={{
         position: "absolute",
-        top: 182,
+        top: isFeed ? 44 : 182,
         left: 56,
         right: 56,
         display: "flex",
@@ -90,7 +93,7 @@ function TopHeadlineBeat({
             background: `${accent}24`,
             border: `1.5px solid ${accent}`,
             color: accent === "#10b981" ? "#6ee7b7" : "#e9b3ff",
-            fontSize: 20,
+            fontSize: isFeed ? 17 : 20,
             fontWeight: 800,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -101,7 +104,7 @@ function TopHeadlineBeat({
       )}
       <div
         style={{
-          fontSize: 52,
+          fontSize: isFeed ? 42 : 52,
           fontWeight: 900,
           letterSpacing: "-0.03em",
           lineHeight: 1.05,
@@ -115,7 +118,7 @@ function TopHeadlineBeat({
         <div
           style={{
             marginTop: 6,
-            fontSize: 34,
+            fontSize: isFeed ? 28 : 34,
             fontWeight: 800,
             letterSpacing: "-0.02em",
             lineHeight: 1.14,
@@ -200,6 +203,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   events,
   variant = "works-in-sim",
   copyPreset,
+  isFeed = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -232,16 +236,18 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   }
 
   const screenAspect = plateWidth / plateHeight;
-  const screenW = 532;
+  const screenW = isFeed ? 415 : 532;
   const screenH = Math.round(screenW / screenAspect);
 
-  // Phone anchored in the lower-middle safe zone (clear of top headlines and bottom 380px social UI)
+  // Phone anchored in the lower-middle safe zone (clear of top headlines and bottom social UI)
   const phoneSlide = interpolate(outroProgress, [0.22, 1], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const phoneScale = 1 - phoneSlide * 0.16 + tapBounce * 0.01;
-  const phoneTop = interpolate(phoneEnter, [0, 1], [490, 465]) - phoneSlide * 205;
+  const phoneScale = 1 - phoneSlide * (isFeed ? 0.18 : 0.16) + tapBounce * 0.01;
+  const phoneTop =
+    interpolate(phoneEnter, [0, 1], [isFeed ? 285 : 490, isFeed ? 255 : 465]) -
+    phoneSlide * (isFeed ? 120 : 205);
 
   const tapEvents = events.filter((e) => e.type === "tap");
   const scrollEvents = events.filter((e) => e.type === "scroll");
@@ -335,6 +341,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         line1={copy.b1Line1}
         line2={copy.b1Line2}
         accent="#ac2bfb"
+        isFeed={isFeed}
       />
       <TopHeadlineBeat
         frame={frame}
@@ -345,6 +352,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         line1={copy.b2Line1}
         line2={copy.b2Line2}
         accent="#10b981"
+        isFeed={isFeed}
       />
       <TopHeadlineBeat
         frame={frame}
@@ -355,6 +363,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         line1={copy.b3Line1}
         line2={copy.b3Line2}
         accent="#ac2bfb"
+        isFeed={isFeed}
       />
 
       {/* Excitement callout pops synced to win taps */}
@@ -366,7 +375,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           startFrame={Math.round(ev.sec * fps) + 2}
           durationFrames={68}
           title={`+${idx + 1} Win Logged`}
-          top={idx % 2 === 0 ? 455 : 550}
+          top={(isFeed ? 260 : 455) + (idx % 2 === 0 ? 0 : 95)}
         />
       ))}
 
@@ -465,13 +474,13 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         <div
           style={{
             position: "absolute",
-            bottom: 405,
+            bottom: isFeed ? 72 : 405,
             left: 0,
             right: 0,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 24,
+            gap: isFeed ? 18 : 24,
             opacity: outroProgress,
             transform: `translateY(${(1 - outroProgress) * 44}px)`,
             fontFamily:

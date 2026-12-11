@@ -92,6 +92,35 @@ export const RemotionRoot: React.FC = () => {
           };
         }}
       />
+      <Composition
+        id="ScorelessSimFeedPromo"
+        component={ScorelessSimPromo}
+        durationInFrames={450}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={
+          {
+            plateFile: "plate.mp4",
+            plateDurationSec: 12,
+            plateWidth: 1179,
+            plateHeight: 2556,
+            events: [],
+            variant: "works-in-sim",
+            isFeed: true,
+          } satisfies ScorelessSimPromoProps
+        }
+        calculateMetadata={({ props }) => {
+          const outroFrames = 75;
+          const plateFrames = Math.ceil(props.plateDurationSec * 30);
+          return {
+            durationInFrames: plateFrames + outroFrames,
+            fps: 30,
+            width: 1080,
+            height: 1350,
+          };
+        }}
+      />
     </>
   );
 };
