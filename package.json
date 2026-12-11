@@ -1,0 +1,14 @@
+{
+  "name": "scoreless-golf-social-media",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node src/record.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "pg": "^8.16.0",
+    "playwright": "^1.52.0"
+  }
+}

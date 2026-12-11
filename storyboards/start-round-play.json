@@ -1,0 +1,49 @@
+{
+  "name": "start-round-play",
+  "persona": "tony",
+  "cleanInProgressRounds": true,
+  "preset": "phone-raw",
+  "theme": "dark",
+  "fps": 30,
+  "steps": [
+    { "action": "goto", "path": "/round/new", "wait": 900 },
+    { "action": "pause", "ms": 700 },
+    {
+      "action": "tap",
+      "target": { "role": "radio", "name": "Simulator" },
+      "holdAfter": 600
+    },
+    {
+      "action": "tap",
+      "target": { "role": "button", "name": "Start Round" },
+      "waitForUrl": "**/play**",
+      "holdAfter": 1000
+    },
+    {
+      "action": "tap",
+      "target": "button:has-text('Solid Contact')",
+      "holdAfter": 650
+    },
+    {
+      "action": "tap",
+      "target": "button:has-text('Fairway Hit')",
+      "holdAfter": 700
+    },
+    {
+      "action": "scroll",
+      "y": 280,
+      "durationMs": 600,
+      "wait": 500
+    },
+    {
+      "action": "tap",
+      "target": "[role='radiogroup'] [role='radio']:nth-child(4)",
+      "holdAfter": 800
+    },
+    {
+      "action": "tap",
+      "target": { "role": "button", "name": "Hole 2" },
+      "holdAfter": 1100
+    }
+  ]
+}
