@@ -236,8 +236,12 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   const screenH = Math.round(screenW / screenAspect);
 
   // Phone anchored in the lower-middle safe zone (clear of top headlines and bottom 380px social UI)
-  const phoneScale = 1 - outroProgress * 0.16 + tapBounce * 0.01;
-  const phoneTop = interpolate(phoneEnter, [0, 1], [490, 465]) - outroProgress * 205;
+  const phoneSlide = interpolate(outroProgress, [0.22, 1], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const phoneScale = 1 - phoneSlide * 0.16 + tapBounce * 0.01;
+  const phoneTop = interpolate(phoneEnter, [0, 1], [490, 465]) - phoneSlide * 205;
 
   const tapEvents = events.filter((e) => e.type === "tap");
   const scrollEvents = events.filter((e) => e.type === "scroll");
@@ -346,7 +350,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         frame={frame}
         fps={fps}
         startFrame={hole2Frame + 4}
-        durationFrames={Math.max(85, outroStart - hole2Frame - 8)}
+        durationFrames={Math.max(20, outroStart - hole2Frame - 10)}
         eyebrow={copy.b3Eyebrow}
         line1={copy.b3Line1}
         line2={copy.b3Line2}
