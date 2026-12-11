@@ -500,13 +500,13 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
               padding: "16px 40px",
               borderRadius: 999,
               background: "linear-gradient(135deg, #10b981, #059669)",
-              color: "#04120c",
+              color: "#ffffff",
               fontSize: 30,
               fontWeight: 900,
               boxShadow: "0 12px 36px rgba(16, 185, 129, 0.5)",
             }}
           >
-            Join the Beta
+            Get Early Access
           </div>
         </div>
       )}
