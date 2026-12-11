@@ -19,26 +19,26 @@
       "action": "type",
       "label": "Search courses",
       "target": { "label": "Search courses" },
-      "text": "Pebble",
-      "delay": 45,
-      "holdAfter": 650
+      "text": "Augusta Country",
+      "delay": 40,
+      "holdAfter": 550
     },
     {
       "action": "tap",
-      "label": "Pick Pebble Beach",
-      "target": "button:has-text('Pebble Beach')",
-      "glideMs": 360,
-      "pressMs": 160,
-      "holdAfter": 300
+      "label": "Pick Augusta Country Club",
+      "target": "button:has-text('Augusta Country Club')",
+      "glideMs": 320,
+      "pressMs": 140,
+      "holdAfter": 80
     },
     {
       "action": "tap",
       "label": "Start Round",
       "target": { "role": "button", "name": "Start Round" },
       "waitForUrl": "**/play**",
-      "glideMs": 380,
-      "pressMs": 160,
-      "holdAfter": 520
+      "glideMs": 220,
+      "pressMs": 120,
+      "holdAfter": 500
     },
     {
       "action": "tap",
