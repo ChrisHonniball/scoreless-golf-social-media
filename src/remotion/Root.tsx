@@ -23,7 +23,7 @@ export const RemotionRoot: React.FC = () => {
       }
       calculateMetadata={({ props }) => {
         const hookFrames = 34;
-        const outroFrames = 32;
+        const outroFrames = 64;
         const plateFrames = Math.ceil(props.plateDurationSec * 30);
         return {
           durationInFrames: hookFrames + plateFrames + outroFrames,

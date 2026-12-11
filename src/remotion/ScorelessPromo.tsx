@@ -84,9 +84,9 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
         <Img
           src={staticFile("brand/scorelessgolf-logo.svg")}
           style={{
-            width: 78,
-            height: 78,
-            marginBottom: 14,
+            width: 94,
+            height: 94,
+            marginBottom: 22,
             opacity: logoSpring,
             transform: `scale(${0.7 + logoSpring * 0.3})`,
           }}
@@ -289,10 +289,10 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
 
   const phoneScale =
     interpolate(phoneEnter, [0, 1], [0.84, 0.92]) -
-    outroProgress * 0.17 +
+    outroProgress * 0.2 +
     tapBounce * 0.01;
   const phoneY =
-    interpolate(phoneEnter, [0, 1], [680, 60]) - outroProgress * 220;
+    interpolate(phoneEnter, [0, 1], [680, 60]) - outroProgress * 245;
 
   const screenAspect = plateWidth / plateHeight;
   const screenW = 640;
@@ -496,39 +496,38 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
         </AbsoluteFill>
       )}
 
-      {/* High-focus overlapping callouts inside social safe zones */}
+      {/* High-focus overlapping callouts inside social safe zones with readable hold times */}
       <FocusCallout
         frame={frame}
         fps={fps}
         startFrame={HOOK_FRAMES + 6}
-        durationFrames={Math.max(48, startTap ? Math.round(startTap.sec * fps) - 4 : 60)}
+        durationFrames={Math.max(75, startTap ? Math.round(startTap.sec * fps) : 75)}
         kicker="On Course"
         title="Pick your course in seconds"
         accent="#ac2bfb"
         top={215}
       />
 
-      {winTaps.map((ev, idx) => (
+      {winTaps.length > 0 && (
         <FocusCallout
-          key={`win-pill-${idx}`}
           frame={frame}
           fps={fps}
-          startFrame={HOOK_FRAMES + Math.round(ev.sec * fps)}
-          durationFrames={44}
+          startFrame={HOOK_FRAMES + Math.round(winTaps[0].sec * fps)}
+          durationFrames={84}
           kicker="Small Wins"
-          title={`+${idx + 1} Win Logged`}
+          title="Stack wins with one tap"
           accent="#10b981"
-          top={230 + idx * 116}
+          top={235}
           align="left"
         />
-      ))}
+      )}
 
       {feelTap && (
         <FocusCallout
           frame={frame}
           fps={fps}
-          startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 4}
-          durationFrames={54}
+          startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 6}
+          durationFrames={78}
           kicker="No Math"
           title="Rate how the hole felt"
           accent="#ac2bfb"
@@ -536,18 +535,18 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
         />
       )}
 
-      {/* Closer lockup with official logo + wordmark, placed above 380px bottom social UI */}
+      {/* Closer lockup: unboxed official logo + wordmark with generous breathing room */}
       {outroProgress > 0.01 && (
         <div
           style={{
             position: "absolute",
-            bottom: 400,
+            bottom: 405,
             left: 0,
             right: 0,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 18,
+            gap: 24,
             opacity: outroProgress,
             transform: `translateY(${(1 - outroProgress) * 44}px)`,
             fontFamily:
@@ -558,26 +557,22 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 16,
-              padding: "14px 28px",
-              borderRadius: 24,
-              background: "rgba(6, 13, 17, 0.88)",
-              border: "1.5px solid rgba(255,255,255,0.14)",
-              boxShadow: "0 20px 50px rgba(0,0,0,0.75)",
+              gap: 20,
+              filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.75))",
             }}
           >
             <Img
               src={staticFile("brand/scorelessgolf-logo.svg")}
-              style={{ width: 52, height: 52 }}
+              style={{ width: 68, height: 68 }}
             />
             <Img
               src={staticFile("brand/scorelessgolf-wordmark-dark.svg")}
-              style={{ height: 38, width: "auto" }}
+              style={{ height: 48, width: "auto" }}
             />
           </div>
           <div
             style={{
-              padding: "16px 38px",
+              padding: "16px 40px",
               borderRadius: 999,
               background: "linear-gradient(135deg, #10b981, #059669)",
               color: "#04120c",
