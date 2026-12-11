@@ -10,8 +10,9 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { chromium, devices } from "playwright";
+import { chromium } from "playwright";
 
+import { DEFAULT_PRESET, getPreset } from "./presets.mjs";
 import { renderMp4FromFrames } from "./render.mjs";
 import { resetInProgressRounds } from "./reset-in-progress.mjs";
 import {
@@ -26,39 +27,19 @@ import {
 const E2E_SECRET = process.env.E2E_AUTH_SECRET ?? "local-e2e-only-secret";
 
 function parseArgs(argv) {
-  const args = { storyboard: null, out: null, baseUrl: null, appDir: null };
+  const args = { storyboard: null, out: null, baseUrl: null, appDir: null, preset: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--out") args.out = argv[++i];
     else if (a === "--base-url") args.baseUrl = argv[++i];
     else if (a === "--app-dir") args.appDir = argv[++i];
+    else if (a === "--preset") args.preset = argv[++i];
     else if (!a.startsWith("-") && !args.storyboard) args.storyboard = a;
   }
   if (!args.storyboard) {
-    throw new Error("Usage: node src/record.mjs <storyboard.json>");
+    throw new Error("Usage: node src/record.mjs <storyboard.json> [--preset <name>]");
   }
   return args;
-}
-
-function viewportFor(preset) {
-  if (preset === "desktop") {
-    return {
-      viewport: { width: 1280, height: 720 },
-      deviceScaleFactor: 2,
-      srcSize: { width: 2560, height: 1440 },
-    };
-  }
-  const iphone = devices["iPhone 16"];
-  return {
-    viewport: iphone.viewport,
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-    srcSize: {
-      width: iphone.viewport.width * 2,
-      height: iphone.viewport.height * 2,
-    },
-  };
 }
 
 function resolveLocator(page, target) {
@@ -82,12 +63,12 @@ async function main() {
   const appDir = path.resolve(
     cli.appDir ?? process.env.SCORELESS_APP_DIR ?? "../scoreless-golf-webapp",
   );
-  const preset = storyboard.preset ?? "phone-raw";
+  const preset = cli.preset ?? storyboard.preset ?? DEFAULT_PRESET;
   const theme = storyboard.theme ?? "dark";
   const fps = storyboard.fps ?? 30;
   const outMp4Path = path.resolve(cli.out ?? path.join("out", `${storyboard.name ?? "clip"}.mp4`));
 
-  const vp = viewportFor(preset);
+  const vp = getPreset(preset);
   const tmpFramesDir = await fs.mkdtemp(path.join(os.tmpdir(), "sg-social-frames-"));
 
   const browser = await chromium.launch({

@@ -8,6 +8,8 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 
+import { DEFAULT_PRESET, getPreset } from "./presets.mjs";
+
 const execFileAsync = promisify(execFile);
 
 function buildZoomFilter(zoomCues, srcW, srcH) {
@@ -44,11 +46,11 @@ function buildZoomFilter(zoomCues, srcW, srcH) {
 export async function renderMp4FromFrames({
   frames,
   outMp4Path,
-  preset = "phone-raw",
+  preset = DEFAULT_PRESET,
   theme = "dark",
   fps = 30,
   zoomCues = [],
-  srcSize = { width: 786, height: 1318 },
+  srcSize = getPreset(DEFAULT_PRESET).srcSize,
 }) {
   if (!frames || frames.length === 0) {
     throw new Error("No frames were captured during recording.");
@@ -75,11 +77,9 @@ export async function renderMp4FromFrames({
     const zoomFilter = buildZoomFilter(zoomCues, srcSize.width, srcSize.height);
     const filters = [...(zoomFilter ? [zoomFilter] : [])];
 
-    if (preset === "reels-crop") {
-      filters.push(
-        "scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos",
-        `pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=${theme === "dark" ? "0x0b1117" : "0xf5f7f6"}`,
-      );
+    const { outputSize } = getPreset(preset);
+    if (outputSize) {
+      filters.push(`scale=${outputSize.width}:${outputSize.height}:flags=lanczos`);
     }
     filters.push("scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos", "setsar=1");
 

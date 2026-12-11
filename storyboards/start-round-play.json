@@ -2,7 +2,7 @@
   "name": "start-round-play",
   "persona": "tony",
   "cleanInProgressRounds": true,
-  "preset": "phone-raw",
+  "preset": "phone-9x16",
   "theme": "dark",
   "fps": 30,
   "steps": [
