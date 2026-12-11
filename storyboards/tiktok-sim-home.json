@@ -21,15 +21,31 @@
       "target": "button:has-text('At Home')",
       "glideMs": 340,
       "pressMs": 150,
-      "holdAfter": 120
+      "holdAfter": 220
+    },
+    {
+      "action": "type",
+      "label": "Search virtual course",
+      "target": { "label": "Search courses" },
+      "text": "Bedford Trails",
+      "delay": 40,
+      "holdAfter": 520
+    },
+    {
+      "action": "tap",
+      "label": "Pick Bedford Trails",
+      "target": "button:has-text('Bedford Trails')",
+      "glideMs": 300,
+      "pressMs": 140,
+      "holdAfter": 80
     },
     {
       "action": "tap",
       "label": "Start Round",
       "target": { "role": "button", "name": "Start Round" },
       "waitForUrl": "**/play**",
-      "glideMs": 240,
-      "pressMs": 130,
+      "glideMs": 220,
+      "pressMs": 120,
       "holdAfter": 500
     },
     {
