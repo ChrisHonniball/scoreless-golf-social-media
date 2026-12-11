@@ -1,7 +1,7 @@
 {
   "name": "tiktok-career-trophies",
   "persona": "jarvis",
-  "unwrapTrophies": 3,
+  "unwrapTrophies": 14,
   "preset": "phone-iphone",
   "theme": "dark",
   "fps": 30,
@@ -13,7 +13,7 @@
       "target": { "role": "button", "name": "Open All" },
       "glideMs": 380,
       "pressMs": 170,
-      "holdAfter": 3400
+      "holdAfter": 8200
     },
     {
       "action": "tap",

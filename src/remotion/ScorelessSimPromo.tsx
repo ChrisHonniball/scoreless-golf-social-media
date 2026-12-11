@@ -253,8 +253,8 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   const scrollEvents = events.filter((e) => e.type === "scroll");
   const startTap = tapEvents.find((e) => e.label === "Start Round");
   const hole2Tap = tapEvents.find((e) => e.label === "Hole 2");
-  const startFrame = startTap ? Math.round(startTap.sec * fps) : 135;
-  const hole2Frame = hole2Tap ? Math.round(hole2Tap.sec * fps) : 290;
+  const startFrame = startTap ? Math.round(startTap.sec * fps) : Math.round(outroStart * 0.34);
+  const hole2Frame = hole2Tap ? Math.round(hole2Tap.sec * fps) : Math.round(outroStart * 0.68);
 
   const copy =
     (copyPreset ? SIM_COPY_PRESETS[copyPreset] : undefined) ??
@@ -336,7 +336,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         frame={frame}
         fps={fps}
         startFrame={4}
-        durationFrames={Math.max(85, startFrame - 2)}
+        durationFrames={Math.max(20, Math.min(startFrame - 2, outroStart - 8))}
         eyebrow={copy.b1Eyebrow}
         line1={copy.b1Line1}
         line2={copy.b1Line2}
@@ -347,7 +347,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         frame={frame}
         fps={fps}
         startFrame={startFrame + 8}
-        durationFrames={Math.max(90, hole2Frame - startFrame - 10)}
+        durationFrames={Math.max(20, Math.min(hole2Frame, outroStart) - (startFrame + 8) - 2)}
         eyebrow={copy.b2Eyebrow}
         line1={copy.b2Line1}
         line2={copy.b2Line2}
@@ -358,7 +358,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         frame={frame}
         fps={fps}
         startFrame={hole2Frame + 4}
-        durationFrames={Math.max(20, outroStart - hole2Frame - 10)}
+        durationFrames={Math.max(20, outroStart - (hole2Frame + 4) - 4)}
         eyebrow={copy.b3Eyebrow}
         line1={copy.b3Line1}
         line2={copy.b3Line2}
