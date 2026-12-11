@@ -31,7 +31,7 @@ export type ScorelessPromoProps = {
 const HOOK_FRAMES = 34;
 
 function KineticHook({ frame, fps }: { frame: number; fps: number }) {
-  const words = ["STOP", "KEEPING", "SCORE."];
+  const words = ["MORE", "THAN YOUR", "SCORE."];
   const exit = interpolate(frame, [40, 56], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -103,11 +103,11 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
               key={w}
               style={{
                 position: "relative",
-                fontSize: isScore ? 124 : 104,
+                fontSize: isScore ? 124 : 96,
                 fontWeight: 900,
                 letterSpacing: "-0.04em",
                 lineHeight: 0.96,
-                color: isScore ? "rgba(255,255,255,0.62)" : "#ffffff",
+                color: "#ffffff",
                 transform: `translateY(${(1 - s) * 44}px) scale(${0.86 + s * 0.14})`,
                 opacity: s,
               }}
@@ -117,14 +117,13 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
                 <div
                   style={{
                     position: "absolute",
-                    left: "-4%",
-                    top: "52%",
-                    height: 12,
-                    width: `${slash * 108}%`,
+                    left: "0%",
+                    bottom: -10,
+                    height: 10,
+                    width: `${slash * 100}%`,
                     borderRadius: 99,
-                    background: "linear-gradient(90deg, #ac2bfb, #10b981)",
-                    boxShadow: "0 0 28px rgba(172, 43, 251, 0.85)",
-                    transform: "rotate(-3.5deg)",
+                    background: "linear-gradient(90deg, #10b981, #ac2bfb)",
+                    boxShadow: "0 0 28px rgba(16, 185, 129, 0.8)",
                   }}
                 />
               )}
@@ -148,7 +147,7 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
             opacity: sub,
           }}
         >
-          COUNT WINS INSTEAD
+          CELEBRATE EVERY WIN
         </div>
       </div>
     </AbsoluteFill>
@@ -528,7 +527,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 6}
           durationFrames={78}
-          kicker="No Math"
+          kicker="Hole Feel"
           title="Rate how the hole felt"
           accent="#ac2bfb"
           top={220}
