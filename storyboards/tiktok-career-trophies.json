@@ -13,7 +13,7 @@
       "target": { "role": "button", "name": "Open All" },
       "glideMs": 380,
       "pressMs": 170,
-      "holdAfter": 8200
+      "holdAfter": 9000
     },
     {
       "action": "tap",
