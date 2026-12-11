@@ -22,8 +22,8 @@ export const RemotionRoot: React.FC = () => {
         } satisfies ScorelessPromoProps
       }
       calculateMetadata={({ props }) => {
-        const hookFrames = 34;
-        const outroFrames = 64;
+        const hookFrames = 52;
+        const outroFrames = 75;
         const plateFrames = Math.ceil(props.plateDurationSec * 30);
         return {
           durationInFrames: hookFrames + plateFrames + outroFrames,

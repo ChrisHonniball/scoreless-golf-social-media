@@ -28,15 +28,15 @@ export type ScorelessPromoProps = {
   events: PromoEvent[];
 };
 
-const HOOK_FRAMES = 34;
+const HOOK_FRAMES = 52;
 
 function KineticHook({ frame, fps }: { frame: number; fps: number }) {
   const words = ["MORE", "THAN YOUR", "SCORE."];
-  const exit = interpolate(frame, [40, 56], [1, 0], {
+  const exit = interpolate(frame, [56, 70], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const exitY = interpolate(frame, [40, 56], [0, -60], {
+  const exitY = interpolate(frame, [56, 70], [0, -60], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -53,12 +53,6 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
     fps,
     frame: Math.max(0, frame - 18),
     config: { damping: 14, stiffness: 220 },
-  });
-
-  const sub = spring({
-    fps,
-    frame: Math.max(0, frame - 24),
-    config: { damping: 14, stiffness: 160 },
   });
 
   return (
@@ -130,25 +124,6 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
             </div>
           );
         })}
-
-        <div
-          style={{
-            marginTop: 28,
-            padding: "16px 32px",
-            borderRadius: 999,
-            background: "linear-gradient(135deg, rgba(16,185,129,0.26), rgba(172,43,251,0.24))",
-            border: "2px solid rgba(16, 185, 129, 0.75)",
-            boxShadow: "0 0 40px rgba(16, 185, 129, 0.3)",
-            color: "#6ee7b7",
-            fontSize: 36,
-            fontWeight: 900,
-            letterSpacing: "0.05em",
-            transform: `translateY(${(1 - sub) * 26}px) scale(${0.9 + sub * 0.1})`,
-            opacity: sub,
-          }}
-        >
-          CELEBRATE EVERY WIN
-        </div>
       </div>
     </AbsoluteFill>
   );
@@ -500,7 +475,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
         frame={frame}
         fps={fps}
         startFrame={HOOK_FRAMES + 6}
-        durationFrames={Math.max(75, startTap ? Math.round(startTap.sec * fps) : 75)}
+        durationFrames={Math.max(82, startTap ? Math.round(startTap.sec * fps) : 82)}
         kicker="On Course"
         title="Pick your course in seconds"
         accent="#ac2bfb"
@@ -512,23 +487,35 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
           frame={frame}
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(winTaps[0].sec * fps)}
-          durationFrames={84}
+          durationFrames={92}
           kicker="Small Wins"
           title="Stack wins with one tap"
           accent="#10b981"
-          top={235}
-          align="left"
+          top={215}
         />
       )}
+
+      {winTaps.map((ev, idx) => (
+        <FocusCallout
+          key={`win-pill-${idx}`}
+          frame={frame}
+          fps={fps}
+          startFrame={HOOK_FRAMES + Math.round(ev.sec * fps) + 4}
+          durationFrames={72}
+          title={`+${idx + 1} Win Logged`}
+          accent="#10b981"
+          top={355 + idx * 108}
+          align="left"
+        />
+      ))}
 
       {feelTap && (
         <FocusCallout
           frame={frame}
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 6}
-          durationFrames={78}
-          kicker="Hole Feel"
-          title="Rate how the hole felt"
+          durationFrames={85}
+          title="Capture your shining moments"
           accent="#ac2bfb"
           top={220}
         />
