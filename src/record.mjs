@@ -17,27 +17,39 @@ import { renderMp4FromFrames } from "./render.mjs";
 import { resetInProgressRounds } from "./reset-in-progress.mjs";
 import {
   dragScroll,
+  hideCallout,
   hideTap,
   moveTapTo,
   pulseTap,
   releaseTap,
+  showCallout,
   TAP_INIT_SCRIPT,
 } from "./tap-overlay.mjs";
 
 const E2E_SECRET = process.env.E2E_AUTH_SECRET ?? "local-e2e-only-secret";
 
 function parseArgs(argv) {
-  const args = { storyboard: null, out: null, baseUrl: null, appDir: null, preset: null };
+  const args = {
+    storyboard: null,
+    out: null,
+    baseUrl: null,
+    appDir: null,
+    preset: null,
+    noCallouts: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--out") args.out = argv[++i];
     else if (a === "--base-url") args.baseUrl = argv[++i];
     else if (a === "--app-dir") args.appDir = argv[++i];
     else if (a === "--preset") args.preset = argv[++i];
+    else if (a === "--no-callouts") args.noCallouts = true;
     else if (!a.startsWith("-") && !args.storyboard) args.storyboard = a;
   }
   if (!args.storyboard) {
-    throw new Error("Usage: node src/record.mjs <storyboard.json> [--preset <name>]");
+    throw new Error(
+      "Usage: node src/record.mjs <storyboard.json> [--preset <name>] [--no-callouts]",
+    );
   }
   return args;
 }
@@ -167,6 +179,19 @@ async function main() {
         await startRecording();
         if (step.action === "pause") {
           await page.waitForTimeout(step.ms ?? 800);
+        } else if (step.action === "callout") {
+          if (!cli.noCallouts) {
+            await showCallout(page, {
+              text: step.text,
+              subtext: step.subtext ?? "",
+              position: step.position ?? "top",
+              durationMs: step.durationMs ?? 2200,
+            });
+          }
+          if (step.wait) await page.waitForTimeout(step.wait);
+        } else if (step.action === "hideCallout") {
+          await hideCallout(page);
+          if (step.wait) await page.waitForTimeout(step.wait);
         } else if (step.action === "hideTap") {
           await hideTap(page);
           await page.waitForTimeout(step.ms ?? 250);

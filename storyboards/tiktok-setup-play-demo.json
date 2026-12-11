@@ -1,0 +1,86 @@
+{
+  "name": "tiktok-setup-play-demo",
+  "persona": "tony",
+  "cleanInProgressRounds": true,
+  "preset": "phone-9x16",
+  "theme": "dark",
+  "fps": 30,
+  "steps": [
+    { "action": "goto", "path": "/round/new", "wait": 450 },
+    {
+      "action": "callout",
+      "text": "Golf without the scorecard",
+      "subtext": "Start a round in 2 taps",
+      "position": "bottom",
+      "durationMs": 2200,
+      "wait": 250
+    },
+    {
+      "action": "tap",
+      "target": { "role": "radio", "name": "Simulator" },
+      "glideMs": 380,
+      "pressMs": 180,
+      "holdAfter": 350
+    },
+    {
+      "action": "tap",
+      "target": { "role": "button", "name": "Start Round" },
+      "waitForUrl": "**/play**",
+      "glideMs": 400,
+      "pressMs": 180,
+      "holdAfter": 650
+    },
+    {
+      "action": "callout",
+      "text": "Tap what went right",
+      "subtext": "Build momentum every hole",
+      "position": "top",
+      "durationMs": 2300,
+      "wait": 250
+    },
+    {
+      "action": "tap",
+      "target": "button:has-text('Solid Contact')",
+      "glideMs": 420,
+      "pressMs": 180,
+      "holdAfter": 450,
+      "zoom": { "scale": 1.32, "durationMs": 1700 }
+    },
+    {
+      "action": "tap",
+      "target": "button:has-text('Fairway Hit')",
+      "glideMs": 380,
+      "pressMs": 180,
+      "holdAfter": 450
+    },
+    {
+      "action": "scroll",
+      "y": 280,
+      "durationMs": 480,
+      "wait": 300
+    },
+    {
+      "action": "callout",
+      "text": "Rate how the hole felt",
+      "subtext": "Zero stroke math",
+      "position": "top",
+      "durationMs": 2100,
+      "wait": 200
+    },
+    {
+      "action": "tap",
+      "target": "[role='radiogroup'] [role='radio']:nth-child(4)",
+      "glideMs": 420,
+      "pressMs": 180,
+      "holdAfter": 550,
+      "zoom": { "scale": 1.28, "durationMs": 1600 }
+    },
+    {
+      "action": "tap",
+      "target": { "role": "button", "name": "Hole 2" },
+      "glideMs": 420,
+      "pressMs": 180,
+      "holdAfter": 850
+    }
+  ]
+}

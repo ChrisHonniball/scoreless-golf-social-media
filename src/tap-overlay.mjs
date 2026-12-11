@@ -57,7 +57,52 @@ export const TAP_INIT_SCRIPT = `(() => {
       opacity: 1;
       animation: sg-social-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
+    #sg-social-callout {
+      position: fixed;
+      left: 50%;
+      width: min(86vw, 336px);
+      transform: translateX(-50%) translateY(10px) scale(0.96);
+      pointer-events: none;
+      z-index: 2147483646;
+      opacity: 0;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: rgba(11, 17, 23, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(172, 43, 251, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(172, 43, 251, 0.2);
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: opacity 220ms ease-out, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    #sg-social-callout.pos-top {
+      top: 76px;
+    }
+    #sg-social-callout.pos-bottom {
+      bottom: 132px;
+    }
+    #sg-social-callout.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    #sg-social-callout .sg-callout-title {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    #sg-social-callout .sg-callout-sub {
+      margin-top: 3px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
   \`;
+
+  let calloutTimer = null;
 
   function ensure() {
     if (!document.head.contains(style)) document.head.appendChild(style);
@@ -67,6 +112,19 @@ export const TAP_INIT_SCRIPT = `(() => {
       el.id = "sg-social-tap";
       el.setAttribute("aria-hidden", "true");
       el.innerHTML = '<span class="sg-dot"></span><span class="sg-ping"></span>';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function ensureCallout() {
+    if (!document.head.contains(style)) document.head.appendChild(style);
+    let el = document.getElementById("sg-social-callout");
+    if (!el && document.body) {
+      el = document.createElement("div");
+      el.id = "sg-social-callout";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<div class="sg-callout-title"></div><div class="sg-callout-sub"></div>';
       document.body.appendChild(el);
     }
     return el;
@@ -132,6 +190,36 @@ export const TAP_INIT_SCRIPT = `(() => {
       el.classList.remove("dragging");
       el.style.opacity = "0";
     },
+    showCallout({ text, subtext = "", position = "top", durationMs = 2200 }) {
+      const el = ensureCallout();
+      if (!el) return;
+      if (calloutTimer) {
+        clearTimeout(calloutTimer);
+        calloutTimer = null;
+      }
+      el.classList.remove("pos-top", "pos-bottom", "visible");
+      el.classList.add(position === "bottom" ? "pos-bottom" : "pos-top");
+      el.querySelector(".sg-callout-title").textContent = text;
+      const subEl = el.querySelector(".sg-callout-sub");
+      subEl.textContent = subtext;
+      subEl.style.display = subtext ? "block" : "none";
+      void el.offsetWidth;
+      el.classList.add("visible");
+      if (durationMs > 0) {
+        calloutTimer = setTimeout(() => {
+          el.classList.remove("visible");
+          calloutTimer = null;
+        }, durationMs);
+      }
+    },
+    hideCallout() {
+      if (calloutTimer) {
+        clearTimeout(calloutTimer);
+        calloutTimer = null;
+      }
+      const el = document.getElementById("sg-social-callout");
+      if (el) el.classList.remove("visible");
+    },
   };
 
   if (document.readyState === "loading") {
@@ -176,4 +264,16 @@ export async function dragScroll(page, deltaY, durationMs = 550) {
     { deltaY, durationMs },
   );
   await page.waitForTimeout(180);
+}
+
+export async function showCallout(page, opts) {
+  await page.evaluate((o) => {
+    window.__sgTap?.showCallout(o);
+  }, opts);
+}
+
+export async function hideCallout(page) {
+  await page.evaluate(() => {
+    window.__sgTap?.hideCallout();
+  });
 }

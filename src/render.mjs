@@ -43,6 +43,17 @@ function buildZoomFilter(zoomCues, srcW, srcH) {
   return `crop=w='${cw}':h='${ch}':x='${cx}':y='${cy}',scale=${srcW}:${srcH}:flags=lanczos`;
 }
 
+async function readPngSize(filePath) {
+  const fh = await fs.open(filePath, "r");
+  try {
+    const buf = Buffer.alloc(24);
+    await fh.read(buf, 0, 24, 0);
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  } finally {
+    await fh.close();
+  }
+}
+
 export async function renderMp4FromFrames({
   frames,
   outMp4Path,
@@ -74,7 +85,8 @@ export async function renderMp4FromFrames({
     lines.push(`file '${frames[frames.length - 1].file.replace(/'/g, "'\\''")}'`);
     await fs.writeFile(concatPath, lines.join("\n"));
 
-    const zoomFilter = buildZoomFilter(zoomCues, srcSize.width, srcSize.height);
+    const actualSrcSize = await readPngSize(frames[0].file).catch(() => srcSize);
+    const zoomFilter = buildZoomFilter(zoomCues, actualSrcSize.width, actualSrcSize.height);
     const filters = [...(zoomFilter ? [zoomFilter] : [])];
 
     const { outputSize } = getPreset(preset);
