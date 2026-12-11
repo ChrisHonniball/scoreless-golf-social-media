@@ -29,6 +29,13 @@ export async function unwrapRecentTrophies(userId, count, appDir) {
     if (res.rowCount && res.rowCount > 0) {
       console.log(`Marked ${res.rowCount} trophy/trophies as unseen for ${userId}`);
     }
+    await client.query(
+      `UPDATE "User"
+       SET "profileCardDismissedAt" = NOW(),
+           "profileLaterCardDismissedAt" = NOW()
+       WHERE id = $1`,
+      [userId],
+    );
   } finally {
     await client.end();
   }

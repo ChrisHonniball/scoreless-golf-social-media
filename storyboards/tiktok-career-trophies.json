@@ -17,8 +17,8 @@
     },
     {
       "action": "tap",
-      "label": "See Trophies",
-      "target": { "role": "button", "name": "See Trophies" },
+      "label": "View Trophies",
+      "target": { "role": "link", "name": "View Trophies" },
       "waitForUrl": "**/trophies**",
       "glideMs": 360,
       "pressMs": 170,
