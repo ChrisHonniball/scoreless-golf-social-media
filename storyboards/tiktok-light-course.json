@@ -1,0 +1,82 @@
+{
+  "name": "tiktok-light-course",
+  "persona": "tony",
+  "cleanInProgressRounds": true,
+  "preset": "phone-iphone",
+  "theme": "light",
+  "fps": 30,
+  "steps": [
+    { "action": "goto", "path": "/round/new", "wait": 400 },
+    {
+      "action": "tap",
+      "label": "On Course",
+      "target": { "role": "radio", "name": "On Course" },
+      "glideMs": 320,
+      "pressMs": 150,
+      "holdAfter": 200
+    },
+    {
+      "action": "type",
+      "label": "Search courses",
+      "target": { "label": "Search courses" },
+      "text": "Baytree National",
+      "delay": 40,
+      "holdAfter": 550
+    },
+    {
+      "action": "tap",
+      "label": "Pick Baytree National",
+      "target": "button:has-text('Baytree National')",
+      "glideMs": 320,
+      "pressMs": 140,
+      "holdAfter": 80
+    },
+    {
+      "action": "tap",
+      "label": "Start Round",
+      "target": { "role": "button", "name": "Start Round" },
+      "waitForUrl": "**/play**",
+      "glideMs": 220,
+      "pressMs": 120,
+      "holdAfter": 500
+    },
+    {
+      "action": "tap",
+      "label": "Hit My Target",
+      "target": "button:has-text('Hit My Target')",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "tap",
+      "label": "No 3-Putt",
+      "target": "button:has-text('No 3-Putt')",
+      "glideMs": 360,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "scroll",
+      "y": 310,
+      "durationMs": 460,
+      "wait": 240
+    },
+    {
+      "action": "tap",
+      "label": "Hole Feel 5",
+      "target": "[role='radiogroup'] [role='radio']:nth-child(5)",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 420
+    },
+    {
+      "action": "tap",
+      "label": "Hole 2",
+      "target": { "role": "button", "name": "Hole 2" },
+      "glideMs": 360,
+      "pressMs": 160,
+      "holdAfter": 650
+    }
+  ]
+}

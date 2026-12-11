@@ -1,0 +1,74 @@
+{
+  "name": "tiktok-sim-home",
+  "persona": "tony",
+  "cleanInProgressRounds": true,
+  "preset": "phone-iphone",
+  "theme": "dark",
+  "fps": 30,
+  "steps": [
+    { "action": "goto", "path": "/round/new", "wait": 400 },
+    {
+      "action": "tap",
+      "label": "Simulator",
+      "target": { "role": "radio", "name": "Simulator" },
+      "glideMs": 320,
+      "pressMs": 150,
+      "holdAfter": 200
+    },
+    {
+      "action": "tap",
+      "label": "At Home",
+      "target": "button:has-text('At Home')",
+      "glideMs": 340,
+      "pressMs": 150,
+      "holdAfter": 120
+    },
+    {
+      "action": "tap",
+      "label": "Start Round",
+      "target": { "role": "button", "name": "Start Round" },
+      "waitForUrl": "**/play**",
+      "glideMs": 240,
+      "pressMs": 130,
+      "holdAfter": 500
+    },
+    {
+      "action": "tap",
+      "label": "Solid Contact",
+      "target": "button:has-text('Solid Contact')",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "tap",
+      "label": "Fairway Hit",
+      "target": "button:has-text('Fairway Hit')",
+      "glideMs": 360,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "scroll",
+      "y": 310,
+      "durationMs": 460,
+      "wait": 240
+    },
+    {
+      "action": "tap",
+      "label": "Hole Feel 4",
+      "target": "[role='radiogroup'] [role='radio']:nth-child(4)",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 420
+    },
+    {
+      "action": "tap",
+      "label": "Hole 2",
+      "target": { "role": "button", "name": "Hole 2" },
+      "glideMs": 360,
+      "pressMs": 160,
+      "holdAfter": 650
+    }
+  ]
+}

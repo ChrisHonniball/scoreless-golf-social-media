@@ -12,6 +12,8 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import { PROMO_COPY_PRESETS } from "./copy-presets";
+
 export type PromoEvent = {
   type: "goto" | "tap" | "scroll" | "navigate";
   sec: number;
@@ -26,12 +28,20 @@ export type ScorelessPromoProps = {
   plateWidth: number;
   plateHeight: number;
   events: PromoEvent[];
+  copyPreset?: string;
 };
 
 const HOOK_FRAMES = 52;
 
-function KineticHook({ frame, fps }: { frame: number; fps: number }) {
-  const words = ["MORE", "THAN YOUR", "SCORE."];
+function KineticHook({
+  frame,
+  fps,
+  words = ["MORE", "THAN YOUR", "SCORE."],
+}: {
+  frame: number;
+  fps: number;
+  words?: [string, string, string];
+}) {
   const exit = interpolate(frame, [56, 70], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -228,7 +238,9 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
   plateWidth,
   plateHeight,
   events,
+  copyPreset,
 }) => {
+  const copy = copyPreset ? PROMO_COPY_PRESETS[copyPreset] : undefined;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -280,7 +292,8 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
     (e) =>
       e.label?.includes("Solid Contact") ||
       e.label?.includes("Fairway Hit") ||
-      e.label?.includes("Target"),
+      e.label?.includes("Target") ||
+      e.label?.includes("3-Putt"),
   );
   const feelTap = tapEvents.find((e) => e.label?.includes("Hole Feel"));
 
@@ -332,7 +345,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
       })}
 
       {/* Opening kinetic hook */}
-      <KineticHook frame={frame} fps={fps} />
+      <KineticHook frame={frame} fps={fps} words={copy?.hookWords} />
 
       {/* Flat AE-style iPhone Hardware Frame with proper corner clipping */}
       {frame >= HOOK_FRAMES - 2 && (
@@ -476,8 +489,8 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
         fps={fps}
         startFrame={HOOK_FRAMES + 6}
         durationFrames={Math.max(82, startTap ? Math.round(startTap.sec * fps) : 82)}
-        kicker="On Course"
-        title="Pick your course in seconds"
+        kicker={copy?.setupKicker ?? "On Course"}
+        title={copy?.setupTitle ?? "Pick your course in seconds"}
         accent="#ac2bfb"
         top={215}
       />
@@ -488,8 +501,8 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(winTaps[0].sec * fps)}
           durationFrames={92}
-          kicker="Small Wins"
-          title="Stack wins with one tap"
+          kicker={copy?.winsKicker ?? "Small Wins"}
+          title={copy?.winsTitle ?? "Stack wins with one tap"}
           accent="#10b981"
           top={215}
         />
@@ -515,7 +528,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 6}
           durationFrames={85}
-          title="Capture your shining moments"
+          title={copy?.feelTitle ?? "Capture your shining moments"}
           accent="#ac2bfb"
           top={220}
         />

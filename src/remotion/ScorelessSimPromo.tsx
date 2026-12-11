@@ -12,6 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
+import { SIM_COPY_PRESETS } from "./copy-presets";
 import type { PromoEvent } from "./ScorelessPromo";
 
 export type SimPromoVariant = "works-in-sim" | "off-season";
@@ -23,6 +24,7 @@ export type ScorelessSimPromoProps = {
   plateHeight: number;
   events: PromoEvent[];
   variant?: SimPromoVariant;
+  copyPreset?: string;
 };
 
 const OUTRO_FRAMES = 75;
@@ -197,6 +199,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   plateHeight,
   events,
   variant = "works-in-sim",
+  copyPreset,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -244,7 +247,8 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   const hole2Frame = hole2Tap ? Math.round(hole2Tap.sec * fps) : 290;
 
   const copy =
-    variant === "off-season"
+    (copyPreset ? SIM_COPY_PRESETS[copyPreset] : undefined) ??
+    (variant === "off-season"
       ? {
           b1Eyebrow: "Off-Season",
           b1Line1: "Winter doesn't stop your game.",
@@ -266,7 +270,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           b3Eyebrow: undefined,
           b3Line1: "Capture your shining moments",
           b3Line2: "no matter where you play.",
-        };
+        });
 
   const winTaps = tapEvents.filter(
     (e) =>
