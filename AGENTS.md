@@ -1,6 +1,7 @@
 # ScorelessGolf Social Media Conventions
 
 - Work on `main` for now (commit and push directly to `main`).
+- Standard video duration is `20.0s` (`600` frames at `30fps`) across both `9x16` and `4x5` promo exports so a single 20s music track fits every clip.
 - Default theme is `"dark"` (on-brand).
 - Default preset is `"phone-9x16"` (1080x1920 vertical, zero stretching). Available presets: `"phone-9x16"`, `"phone-4x5"`, `"phone-iphone"`, `"desktop"`.
 - Always capture lossless PNG frames via CDP `Page.startScreencast` (`src/record.mjs`), never Playwright's lossy VP8 `recordVideo`.
