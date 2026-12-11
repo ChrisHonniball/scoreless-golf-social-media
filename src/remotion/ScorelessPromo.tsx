@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  Img,
   interpolate,
   OffthreadVideo,
   Sequence,
@@ -27,8 +28,7 @@ export type ScorelessPromoProps = {
   events: PromoEvent[];
 };
 
-const HOOK_FRAMES = 34; // ~1.13s kinetic hook lead-in before phone sweeps in
-const OUTRO_FRAMES = 42; // ~1.4s closer hold
+const HOOK_FRAMES = 34;
 
 function KineticHook({ frame, fps }: { frame: number; fps: number }) {
   const words = ["STOP", "KEEPING", "SCORE."];
@@ -42,6 +42,12 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
   });
 
   if (exit <= 0.01) return null;
+
+  const logoSpring = spring({
+    fps,
+    frame,
+    config: { damping: 14, stiffness: 180 },
+  });
 
   const slash = spring({
     fps,
@@ -61,7 +67,7 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
         justifyContent: "center",
         alignItems: "center",
         opacity: exit,
-        transform: `translateY(${exitY}px)`,
+        transform: `translateY(${exitY - 70}px)`,
         padding: "0 72px",
       }}
     >
@@ -70,11 +76,21 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 8,
+          gap: 10,
           fontFamily:
             'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif',
         }}
       >
+        <Img
+          src={staticFile("brand/scorelessgolf-logo.svg")}
+          style={{
+            width: 78,
+            height: 78,
+            marginBottom: 14,
+            opacity: logoSpring,
+            transform: `scale(${0.7 + logoSpring * 0.3})`,
+          }}
+        />
         {words.map((w, idx) => {
           const s = spring({
             fps,
@@ -119,15 +135,15 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
         <div
           style={{
             marginTop: 28,
-            padding: "14px 28px",
+            padding: "16px 32px",
             borderRadius: 999,
-            background: "linear-gradient(135deg, rgba(16,185,129,0.22), rgba(172,43,251,0.22))",
-            border: "1.5px solid rgba(16, 185, 129, 0.6)",
-            boxShadow: "0 0 40px rgba(16, 185, 129, 0.25)",
+            background: "linear-gradient(135deg, rgba(16,185,129,0.26), rgba(172,43,251,0.24))",
+            border: "2px solid rgba(16, 185, 129, 0.75)",
+            boxShadow: "0 0 40px rgba(16, 185, 129, 0.3)",
             color: "#6ee7b7",
-            fontSize: 34,
-            fontWeight: 800,
-            letterSpacing: "0.06em",
+            fontSize: 36,
+            fontWeight: 900,
+            letterSpacing: "0.05em",
             transform: `translateY(${(1 - sub) * 26}px) scale(${0.9 + sub * 0.1})`,
             opacity: sub,
           }}
@@ -139,11 +155,16 @@ function KineticHook({ frame, fps }: { frame: number; fps: number }) {
   );
 }
 
-function FloatingPill({
+/**
+ * High-impact AE-style callout card positioned strictly inside TikTok/Reels/Shorts
+ * safe zones (top >= 200px, bottom >= 400px, clear of right-edge icon rail).
+ */
+function FocusCallout({
   frame,
   fps,
   startFrame,
   durationFrames,
+  kicker,
   title,
   accent = "#10b981",
   top,
@@ -153,10 +174,11 @@ function FloatingPill({
   fps: number;
   startFrame: number;
   durationFrames: number;
+  kicker?: string;
   title: string;
   accent?: string;
   top: number;
-  align?: "left" | "right" | "center";
+  align?: "left" | "center";
 }) {
   const local = frame - startFrame;
   if (local < 0 || local > durationFrames) return null;
@@ -168,40 +190,60 @@ function FloatingPill({
   });
   const exit = interpolate(
     local,
-    [durationFrames - 10, durationFrames],
+    [durationFrames - 9, durationFrames],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
-
-  const xShift = align === "left" ? 64 : align === "right" ? -64 : 0;
 
   return (
     <div
       style={{
         position: "absolute",
         top,
-        left: align === "left" ? 56 : undefined,
-        right: align === "right" ? 56 : undefined,
-        ...(align === "center" ? { left: "50%", transform: `translateX(-50%) translateY(${(1 - enter) * 28}px) scale(${0.85 + enter * 0.15})` } : {
-          transform: `translateX(${(1 - enter) * xShift}px) translateY(${(1 - enter) * 18}px) scale(${0.85 + enter * 0.15})`,
-        }),
+        left: align === "left" ? 64 : "50%",
+        transform:
+          align === "left"
+            ? `translateX(${(1 - enter) * -54}px) scale(${0.86 + enter * 0.14})`
+            : `translateX(-50%) translateY(${(1 - enter) * 28}px) scale(${0.86 + enter * 0.14})`,
         opacity: enter * exit,
-        padding: "14px 26px",
-        borderRadius: 999,
-        background: "rgba(9, 16, 22, 0.88)",
-        border: `1.5px solid ${accent}`,
-        boxShadow: `0 16px 40px rgba(0,0,0,0.55), 0 0 28px ${accent}55`,
-        color: "#ffffff",
+        maxWidth: 820,
+        padding: "18px 30px",
+        borderRadius: 24,
+        background: "rgba(8, 14, 20, 0.92)",
+        border: `2px solid ${accent}`,
+        boxShadow: `0 22px 54px rgba(0,0,0,0.72), 0 0 38px ${accent}55`,
         fontFamily:
           'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif',
-        fontSize: 28,
-        fontWeight: 800,
-        letterSpacing: "-0.01em",
-        whiteSpace: "nowrap",
-        zIndex: 20,
+        textAlign: align === "left" ? "left" : "center",
+        zIndex: 30,
       }}
     >
-      {title}
+      {kicker && (
+        <div
+          style={{
+            fontSize: 20,
+            fontWeight: 800,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: accent,
+            marginBottom: 4,
+          }}
+        >
+          {kicker}
+        </div>
+      )}
+      <div
+        style={{
+          fontSize: 40,
+          fontWeight: 900,
+          letterSpacing: "-0.02em",
+          lineHeight: 1.12,
+          color: "#ffffff",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {title}
+      </div>
     </div>
   );
 }
@@ -214,7 +256,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
   events,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   const plateFrames = Math.ceil(plateDurationSec * fps);
   const phoneEnter = spring({
@@ -237,7 +279,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
     }
   }
 
-  // Outro pull-back
+  // Outro pull-back (keeps phone & closer clear of bottom 380px social UI)
   const outroStart = HOOK_FRAMES + plateFrames - 18;
   const outroProgress = spring({
     fps,
@@ -245,29 +287,28 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
     config: { damping: 14, stiffness: 130 },
   });
 
-  // Clean 2D After Effects style scale/translate entrance & outro pull-back (no synthetic 3D tilt)
   const phoneScale =
-    interpolate(phoneEnter, [0, 1], [0.84, 0.96]) -
-    outroProgress * 0.12 +
+    interpolate(phoneEnter, [0, 1], [0.84, 0.92]) -
+    outroProgress * 0.17 +
     tapBounce * 0.01;
   const phoneY =
-    interpolate(phoneEnter, [0, 1], [720, 42]) - outroProgress * 115;
+    interpolate(phoneEnter, [0, 1], [680, 60]) - outroProgress * 220;
 
-  // Aspect ratio of the phone screen inside the bezel
   const screenAspect = plateWidth / plateHeight;
-  const screenW = 680;
+  const screenW = 640;
   const screenH = Math.round(screenW / screenAspect);
+  const statusBarH = 42;
 
-  // Key events for floating callouts & SFX
   const tapEvents = events.filter((e) => e.type === "tap");
   const scrollEvents = events.filter((e) => e.type === "scroll");
+  const startTap = tapEvents.find((e) => e.label === "Start Round");
   const winTaps = tapEvents.filter(
     (e) =>
       e.label?.includes("Solid Contact") ||
       e.label?.includes("Fairway Hit") ||
       e.label?.includes("Target"),
   );
-  const feelTap = tapEvents.find((e) => e.label?.includes("radio"));
+  const feelTap = tapEvents.find((e) => e.label?.includes("Hole Feel"));
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#060d11", overflow: "hidden" }}>
@@ -275,7 +316,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(circle at 25% 20%, rgba(16, 185, 129, 0.22), transparent 55%), radial-gradient(circle at 80% 78%, rgba(172, 43, 251, 0.20), transparent 55%)",
+            "radial-gradient(circle at 25% 20%, rgba(16, 185, 129, 0.24), transparent 55%), radial-gradient(circle at 80% 78%, rgba(172, 43, 251, 0.22), transparent 55%)",
           transform: `scale(${1 + Math.sin(frame * 0.02) * 0.05})`,
         }}
       />
@@ -287,7 +328,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
             "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           backgroundPosition: `0px ${frame * 0.6}px`,
-          opacity: 0.7,
+          opacity: 0.75,
         }}
       />
 
@@ -319,7 +360,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
       {/* Opening kinetic hook */}
       <KineticHook frame={frame} fps={fps} />
 
-      {/* Flat 2D AE-style Phone Frame */}
+      {/* Flat AE-style iPhone Hardware Frame with proper corner clipping */}
       {frame >= HOOK_FRAMES - 2 && (
         <AbsoluteFill
           style={{
@@ -334,7 +375,7 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
             style={{
               position: "absolute",
               width: screenW + 80,
-              height: screenH + 80,
+              height: screenH + statusBarH + 80,
               borderRadius: 72,
               background:
                 "radial-gradient(circle, rgba(16,185,129,0.45), rgba(172,43,251,0.28), transparent 72%)",
@@ -343,117 +384,206 @@ export const ScorelessPromo: React.FC<ScorelessPromoProps> = ({
             }}
           />
 
-          {/* Clean flat AE-style Phone Frame */}
+          {/* Outer Titanium Phone Frame */}
           <div
             style={{
               position: "relative",
               boxSizing: "border-box",
-              width: screenW + 20,
-              height: screenH + 20,
-              padding: 10,
-              borderRadius: 48,
-              background: "linear-gradient(145deg, #1f2933, #0c1218)",
-              border: "1.5px solid rgba(255, 255, 255, 0.16)",
+              width: screenW + 24,
+              height: screenH + statusBarH + 24,
+              padding: 12,
+              borderRadius: 56,
+              background: "linear-gradient(155deg, #323e4a 0%, #10161d 48%, #222c36 100%)",
+              border: "1.5px solid rgba(255, 255, 255, 0.22)",
               boxShadow:
-                "0 36px 90px rgba(0,0,0,0.72), 0 0 0 1px rgba(16,185,129,0.14)",
+                "0 44px 110px rgba(0,0,0,0.78), inset 0 0 0 1px rgba(255,255,255,0.08)",
             }}
           >
-            {/* Screen */}
+            {/* Side hardware buttons */}
+            <div
+              style={{
+                position: "absolute",
+                right: -4,
+                top: 230,
+                width: 4,
+                height: 88,
+                borderRadius: "0 4px 4px 0",
+                background: "#384552",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                left: -4,
+                top: 190,
+                width: 4,
+                height: 54,
+                borderRadius: "4px 0 0 4px",
+                background: "#384552",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                left: -4,
+                top: 260,
+                width: 4,
+                height: 54,
+                borderRadius: "4px 0 0 4px",
+                background: "#384552",
+              }}
+            />
+
+            {/* Clipped Inner Screen */}
             <div
               style={{
                 width: screenW,
-                height: screenH,
-                borderRadius: 38,
+                height: screenH + statusBarH,
+                borderRadius: 44,
                 overflow: "hidden",
                 background: "#0b1117",
+                transform: "translateZ(0)",
+                WebkitMaskImage: "-webkit-radial-gradient(white, black)",
+                display: "flex",
+                flexDirection: "column",
               }}
             >
-              <Sequence from={HOOK_FRAMES}>
-                <OffthreadVideo
-                  src={staticFile(plateFile)}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              {/* Status bar keeps Dynamic Island above app content */}
+              <div
+                style={{
+                  height: statusBarH,
+                  flexShrink: 0,
+                  background: "#0b1117",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "0 28px",
+                  position: "relative",
+                  fontFamily:
+                    'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif',
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: "rgba(255,255,255,0.9)",
+                }}
+              >
+                <span>9:41</span>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "50%",
+                    top: 10,
+                    transform: "translateX(-50%)",
+                    width: 112,
+                    height: 24,
+                    borderRadius: 999,
+                    background: "#000000",
+                  }}
                 />
-              </Sequence>
+                <span style={{ fontSize: 13, letterSpacing: "0.04em" }}>5G 100%</span>
+              </div>
+
+              {/* Recorded App Plate */}
+              <div style={{ width: screenW, height: screenH, overflow: "hidden" }}>
+                <Sequence from={HOOK_FRAMES}>
+                  <OffthreadVideo
+                    src={staticFile(plateFile)}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                </Sequence>
+              </div>
             </div>
           </div>
         </AbsoluteFill>
       )}
 
-      {/* Floating event-synced callout badges */}
-      <FloatingPill
+      {/* High-focus overlapping callouts inside social safe zones */}
+      <FocusCallout
         frame={frame}
         fps={fps}
-        startFrame={HOOK_FRAMES + 8}
-        durationFrames={58}
-        title="2 TAPS. ZERO SCORECARD."
+        startFrame={HOOK_FRAMES + 6}
+        durationFrames={Math.max(48, startTap ? Math.round(startTap.sec * fps) - 4 : 60)}
+        kicker="On Course"
+        title="Pick your course in seconds"
         accent="#ac2bfb"
-        top={115}
+        top={215}
       />
 
       {winTaps.map((ev, idx) => (
-        <FloatingPill
+        <FocusCallout
           key={`win-pill-${idx}`}
           frame={frame}
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(ev.sec * fps)}
-          durationFrames={42}
-          title={`+${idx + 1} WIN LOGGED`}
+          durationFrames={44}
+          kicker="Small Wins"
+          title={`+${idx + 1} Win Logged`}
           accent="#10b981"
-          top={125 + idx * 78}
-          align={idx % 2 === 0 ? "right" : "left"}
+          top={230 + idx * 116}
+          align="left"
         />
       ))}
 
       {feelTap && (
-        <FloatingPill
+        <FocusCallout
           frame={frame}
           fps={fps}
-          startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 6}
-          durationFrames={56}
-          title="RATE THE FEEL, NOT THE NUMBER"
+          startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 4}
+          durationFrames={54}
+          kicker="No Math"
+          title="Rate how the hole felt"
           accent="#ac2bfb"
-          top={120}
+          top={220}
         />
       )}
 
-      {/* Closer lockup */}
+      {/* Closer lockup with official logo + wordmark, placed above 380px bottom social UI */}
       {outroProgress > 0.01 && (
         <div
           style={{
             position: "absolute",
-            bottom: 120,
+            bottom: 400,
             left: 0,
             right: 0,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 14,
+            gap: 18,
             opacity: outroProgress,
-            transform: `translateY(${(1 - outroProgress) * 50}px)`,
+            transform: `translateY(${(1 - outroProgress) * 44}px)`,
             fontFamily:
               'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif',
           }}
         >
           <div
             style={{
-              fontSize: 52,
-              fontWeight: 900,
-              letterSpacing: "-0.03em",
-              color: "#ffffff",
-              textShadow: "0 8px 30px rgba(0,0,0,0.6)",
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              padding: "14px 28px",
+              borderRadius: 24,
+              background: "rgba(6, 13, 17, 0.88)",
+              border: "1.5px solid rgba(255,255,255,0.14)",
+              boxShadow: "0 20px 50px rgba(0,0,0,0.75)",
             }}
           >
-            SCORELESSGOLF
+            <Img
+              src={staticFile("brand/scorelessgolf-logo.svg")}
+              style={{ width: 52, height: 52 }}
+            />
+            <Img
+              src={staticFile("brand/scorelessgolf-wordmark-dark.svg")}
+              style={{ height: 38, width: "auto" }}
+            />
           </div>
           <div
             style={{
-              padding: "16px 34px",
+              padding: "16px 38px",
               borderRadius: 999,
               background: "linear-gradient(135deg, #10b981, #059669)",
               color: "#04120c",
-              fontSize: 28,
-              fontWeight: 800,
-              boxShadow: "0 12px 36px rgba(16, 185, 129, 0.45)",
+              fontSize: 30,
+              fontWeight: 900,
+              boxShadow: "0 12px 36px rgba(16, 185, 129, 0.5)",
             }}
           >
             Join the Beta

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">ScorelessGolf</title>
+  <!-- ScorelessGolf logo (1b + Big Flag, 2026-11-30). Four colours: emerald tile #10b981, deep green #065f46, white, red flag #ef4444 with #b91c1c by the pin. -->
+  <rect width="128" height="128" rx="30" fill="#10b981"/><path d="M28 96 A36 10.5 0 0 0 100 96 L100 103 A36 10.5 0 0 1 28 103 Z" fill="#065f46"/><ellipse cx="64" cy="96" rx="36" ry="10.5" fill="#ffffff"/><ellipse cx="64" cy="96" rx="10" ry="3.6" fill="#065f46"/><rect x="60.5" y="16" width="7" height="80" rx="3.5" fill="#ffffff"/><circle cx="64" cy="16" r="4.3" fill="#ffffff"/><path d="M67.5 18 C79.5 13 91.5 23 107.5 19 C102.5 28.5 102.5 37.5 108.5 48 C91.5 52 79.5 42 67.5 48 Z" fill="#ef4444"/><path d="M67.5 18 C72.5 17 76.5 18 79.5 19.5 L79.5 45.5 C76.5 47 72.5 47 67.5 48 Z" fill="#b91c1c"/>
+</svg>

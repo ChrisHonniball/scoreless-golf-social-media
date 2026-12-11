@@ -6,61 +6,77 @@
   "theme": "dark",
   "fps": 30,
   "steps": [
-    { "action": "goto", "path": "/round/new", "wait": 450 },
+    { "action": "goto", "path": "/round/new", "wait": 400 },
     {
       "action": "tap",
-      "label": "Simulator",
-      "target": { "role": "radio", "name": "Simulator" },
-      "glideMs": 380,
-      "pressMs": 170,
-      "holdAfter": 320
+      "label": "On Course",
+      "target": { "role": "radio", "name": "On Course" },
+      "glideMs": 320,
+      "pressMs": 150,
+      "holdAfter": 220
+    },
+    {
+      "action": "type",
+      "label": "Search courses",
+      "target": { "label": "Search courses" },
+      "text": "Pebble",
+      "delay": 45,
+      "holdAfter": 650
+    },
+    {
+      "action": "tap",
+      "label": "Pick Pebble Beach",
+      "target": "button:has-text('Pebble Beach')",
+      "glideMs": 360,
+      "pressMs": 160,
+      "holdAfter": 300
     },
     {
       "action": "tap",
       "label": "Start Round",
       "target": { "role": "button", "name": "Start Round" },
       "waitForUrl": "**/play**",
-      "glideMs": 400,
-      "pressMs": 170,
-      "holdAfter": 550
+      "glideMs": 380,
+      "pressMs": 160,
+      "holdAfter": 520
     },
     {
       "action": "tap",
       "label": "Solid Contact",
       "target": "button:has-text('Solid Contact')",
-      "glideMs": 420,
-      "pressMs": 180,
-      "holdAfter": 420
+      "glideMs": 400,
+      "pressMs": 170,
+      "holdAfter": 380
     },
     {
       "action": "tap",
       "label": "Fairway Hit",
       "target": "button:has-text('Fairway Hit')",
       "glideMs": 360,
-      "pressMs": 180,
-      "holdAfter": 420
+      "pressMs": 170,
+      "holdAfter": 380
     },
     {
       "action": "scroll",
       "y": 310,
-      "durationMs": 500,
-      "wait": 280
+      "durationMs": 480,
+      "wait": 260
     },
     {
       "action": "tap",
       "label": "Hole Feel radio",
       "target": "[role='radiogroup'] [role='radio']:nth-child(4)",
-      "glideMs": 420,
-      "pressMs": 180,
-      "holdAfter": 480
+      "glideMs": 400,
+      "pressMs": 170,
+      "holdAfter": 450
     },
     {
       "action": "tap",
       "label": "Hole 2",
       "target": { "role": "button", "name": "Hole 2" },
-      "glideMs": 400,
-      "pressMs": 180,
-      "holdAfter": 750
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 700
     }
   ]
 }
