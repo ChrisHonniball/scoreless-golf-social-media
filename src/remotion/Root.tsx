@@ -25,12 +25,9 @@ export const RemotionRoot: React.FC = () => {
             events: [],
           } satisfies ScorelessPromoProps
         }
-        calculateMetadata={({ props }) => {
-          const hookFrames = 52;
-          const outroFrames = 75;
-          const plateFrames = Math.ceil(props.plateDurationSec * 30);
+        calculateMetadata={() => {
           return {
-            durationInFrames: hookFrames + plateFrames + outroFrames,
+            durationInFrames: 600,
             fps: 30,
             width: 1080,
             height: 1920,
@@ -54,11 +51,9 @@ export const RemotionRoot: React.FC = () => {
             variant: "works-in-sim",
           } satisfies ScorelessSimPromoProps
         }
-        calculateMetadata={({ props }) => {
-          const outroFrames = 75;
-          const plateFrames = Math.ceil(props.plateDurationSec * 30);
+        calculateMetadata={() => {
           return {
-            durationInFrames: plateFrames + outroFrames,
+            durationInFrames: 600,
             fps: 30,
             width: 1080,
             height: 1920,
@@ -81,12 +76,9 @@ export const RemotionRoot: React.FC = () => {
             events: [],
           } satisfies ScorelessFeedPromoProps
         }
-        calculateMetadata={({ props }) => {
-          const hookFrames = 52;
-          const outroFrames = 75;
-          const plateFrames = Math.ceil(props.plateDurationSec * 30);
+        calculateMetadata={() => {
           return {
-            durationInFrames: hookFrames + plateFrames + outroFrames,
+            durationInFrames: 600,
             fps: 30,
             width: 1080,
             height: 1350,
@@ -111,11 +103,9 @@ export const RemotionRoot: React.FC = () => {
             isFeed: true,
           } satisfies ScorelessSimPromoProps
         }
-        calculateMetadata={({ props }) => {
-          const outroFrames = 75;
-          const plateFrames = Math.ceil(props.plateDurationSec * 30);
+        calculateMetadata={() => {
           return {
-            durationInFrames: plateFrames + outroFrames,
+            durationInFrames: 600,
             fps: 30,
             width: 1080,
             height: 1350,

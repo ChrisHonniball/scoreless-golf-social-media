@@ -93,6 +93,16 @@ async function main() {
     for (const file of await fs.readdir(brandDir)) {
       await fs.copyFile(path.join(brandDir, file), path.join(publicDir, "brand", file));
     }
+    const musicDir = path.resolve("assets/music");
+    try {
+      const musicFiles = await fs.readdir(musicDir);
+      await fs.mkdir(path.join(publicDir, "music"), { recursive: true });
+      for (const file of musicFiles) {
+        await fs.copyFile(path.join(musicDir, file), path.join(publicDir, "music", file));
+      }
+    } catch {
+      // optional music directory
+    }
 
     const entry = path.resolve("src/remotion/index.ts");
     console.log("Bundling Remotion composition…");

@@ -255,7 +255,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
     }
   }
 
-  const outroStart = HOOK_FRAMES + plateFrames - 18;
+  const outroStart = Math.min(525, HOOK_FRAMES + plateFrames - 18);
   const outroProgress = spring({
     fps,
     frame: Math.max(0, frame - outroStart),
@@ -304,6 +304,15 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
         }}
       />
 
+      <Audio
+        src={staticFile("music/audiio-i-am-me.wav")}
+        volume={(f) =>
+          interpolate(f, [535, 552], [0.24, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        }
+      />
       <Sequence from={2}>
         <Audio src={staticFile("sfx/hook.wav")} volume={0.75} />
       </Sequence>

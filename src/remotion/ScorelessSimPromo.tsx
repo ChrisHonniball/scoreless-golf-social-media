@@ -208,8 +208,9 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const plateFrames = Math.ceil(plateDurationSec * fps);
-  const outroStart = Math.max(30, plateFrames - 15);
+  const playbackRate = plateDurationSec > 18.0 ? plateDurationSec / 18.0 : 1;
+  const plateFrames = Math.ceil((plateDurationSec / playbackRate) * fps);
+  const outroStart = Math.min(525, Math.max(30, plateFrames - 15));
   const outroProgress = spring({
     fps,
     frame: Math.max(0, frame - outroStart),
@@ -226,7 +227,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   let tapBounce = 0;
   for (const ev of events) {
     if (ev.type !== "tap") continue;
-    const evFrame = Math.round(ev.sec * fps);
+    const evFrame = Math.round((ev.sec / playbackRate) * fps);
     const dt = frame - evFrame;
     if (dt >= 0 && dt < 18) {
       const p = Math.sin((dt / 18) * Math.PI);
@@ -253,8 +254,8 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   const scrollEvents = events.filter((e) => e.type === "scroll");
   const startTap = tapEvents.find((e) => e.label === "Start Round");
   const hole2Tap = tapEvents.find((e) => e.label === "Hole 2");
-  const startFrame = startTap ? Math.round(startTap.sec * fps) : Math.round(outroStart * 0.34);
-  const hole2Frame = hole2Tap ? Math.round(hole2Tap.sec * fps) : Math.round(outroStart * 0.68);
+  const startFrame = startTap ? Math.round((startTap.sec / playbackRate) * fps) : Math.round(outroStart * 0.34);
+  const hole2Frame = hole2Tap ? Math.round((hole2Tap.sec / playbackRate) * fps) : Math.round(outroStart * 0.68);
 
   const copy =
     (copyPreset ? SIM_COPY_PRESETS[copyPreset] : undefined) ??
@@ -309,12 +310,23 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
         }}
       />
 
+      {/* Background music (20s standard) */}
+      <Audio
+        src={staticFile("music/audiio-i-am-me.wav")}
+        volume={(f) =>
+          interpolate(f, [535, 552], [0.24, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        }
+      />
+
       {/* Sound design synced to plate */}
       <Sequence from={0}>
         <Audio src={staticFile("sfx/whoosh.wav")} volume={0.45} />
       </Sequence>
       {scrollEvents.map((ev, idx) => (
-        <Sequence key={`scroll-sfx-${idx}`} from={Math.round(ev.sec * fps)}>
+        <Sequence key={`scroll-sfx-${idx}`} from={Math.round((ev.sec / playbackRate) * fps)}>
           <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />
         </Sequence>
       ))}
@@ -325,7 +337,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           ev.label?.includes("Target") ||
           ev.label?.includes("3-Putt");
         return (
-          <Sequence key={`tap-sfx-${idx}`} from={Math.round(ev.sec * fps)}>
+          <Sequence key={`tap-sfx-${idx}`} from={Math.round((ev.sec / playbackRate) * fps)}>
             <Audio src={staticFile(isWin ? "sfx/win.wav" : "sfx/tap.wav")} volume={isWin ? 0.65 : 0.7} />
           </Sequence>
         );
@@ -372,7 +384,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           key={`sim-win-pop-${idx}`}
           frame={frame}
           fps={fps}
-          startFrame={Math.round(ev.sec * fps) + 2}
+          startFrame={Math.round((ev.sec / playbackRate) * fps) + 2}
           durationFrames={68}
           title={`+${idx + 1} Win Logged`}
           top={(isFeed ? 260 : 455) + (idx % 2 === 0 ? 0 : 95)}
@@ -463,6 +475,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           >
             <OffthreadVideo
               src={staticFile(plateFile)}
+              playbackRate={playbackRate}
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           </div>
