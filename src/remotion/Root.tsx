@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 
+import { ScorelessMacroPromo, type ScorelessMacroPromoProps } from "./ScorelessMacroPromo";
 import { ScorelessPromo, type ScorelessPromoProps } from "./ScorelessPromo";
 import { ScorelessSimPromo, type ScorelessSimPromoProps } from "./ScorelessSimPromo";
 
@@ -51,6 +52,34 @@ export const RemotionRoot: React.FC = () => {
             events: [],
             variant: "works-in-sim",
           } satisfies ScorelessSimPromoProps
+        }
+        calculateMetadata={({ props }) => {
+          const outroFrames = 75;
+          const plateFrames = Math.ceil(props.plateDurationSec * 30);
+          return {
+            durationInFrames: plateFrames + outroFrames,
+            fps: 30,
+            width: 1080,
+            height: 1920,
+          };
+        }}
+      />
+      <Composition
+        id="ScorelessMacroPromo"
+        component={ScorelessMacroPromo}
+        durationInFrames={450}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={
+          {
+            plateFile: "plate.mp4",
+            plateDurationSec: 12,
+            plateWidth: 1179,
+            plateHeight: 2556,
+            events: [],
+            variant: "works-in-sim",
+          } satisfies ScorelessMacroPromoProps
         }
         calculateMetadata={({ props }) => {
           const outroFrames = 75;
