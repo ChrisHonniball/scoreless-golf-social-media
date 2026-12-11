@@ -15,6 +15,7 @@ import { chromium } from "playwright";
 import { DEFAULT_PRESET, getPreset } from "./presets.mjs";
 import { renderMp4FromFrames } from "./render.mjs";
 import { resetInProgressRounds } from "./reset-in-progress.mjs";
+import { ensureSimVenue } from "./seed-sim-venue.mjs";
 import {
   dragScroll,
   hideTap,
@@ -109,6 +110,9 @@ async function main() {
       if (storyboard.cleanInProgressRounds && authJson.userId) {
         await resetInProgressRounds(authJson.userId, appDir);
       }
+      if (storyboard.ensureSimVenue) {
+        await ensureSimVenue(storyboard.ensureSimVenue, appDir);
+      }
       storageState = await authCtx.storageState();
       await authCtx.close();
     }
@@ -122,6 +126,9 @@ async function main() {
       hasTouch: vp.hasTouch,
       colorScheme: theme,
       reducedMotion: "no-preference",
+      ...(storyboard.geolocation
+        ? { geolocation: storyboard.geolocation, permissions: ["geolocation"] }
+        : {}),
     });
 
     await context.addInitScript((t) => {

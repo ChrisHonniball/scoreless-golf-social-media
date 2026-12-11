@@ -19,14 +19,18 @@ import { ensureSfx } from "./sfx.mjs";
 const execFileAsync = promisify(execFile);
 
 function parseArgs(argv) {
-  const args = { plate: null, out: null };
+  const args = { plate: null, out: null, composition: "ScorelessPromo", variant: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--out") args.out = argv[++i];
+    else if (a === "--composition") args.composition = argv[++i];
+    else if (a === "--variant") args.variant = argv[++i];
     else if (!a.startsWith("-") && !args.plate) args.plate = a;
   }
   if (!args.plate) {
-    throw new Error("Usage: node src/compose-promo.mjs <plate.mp4> [--out out/promo.mp4]");
+    throw new Error(
+      "Usage: node src/compose-promo.mjs <plate.mp4> [--out out/promo.mp4] [--composition ScorelessPromo] [--variant works-in-sim]",
+    );
   }
   return args;
 }
@@ -96,11 +100,12 @@ async function main() {
       plateWidth: meta.width,
       plateHeight: meta.height,
       events,
+      ...(cli.variant ? { variant: cli.variant } : {}),
     };
 
     const composition = await selectComposition({
       serveUrl,
-      id: "ScorelessPromo",
+      id: cli.composition,
       inputProps,
     });
 

@@ -1,0 +1,123 @@
+{
+  "name": "tiktok-xgolf-sim",
+  "persona": "tony",
+  "cleanInProgressRounds": true,
+  "ensureSimVenue": {
+    "name": "X-Golf",
+    "city": "",
+    "region": "",
+    "latitude": 41.2403,
+    "longitude": -81.4407
+  },
+  "geolocation": {
+    "latitude": 41.2403,
+    "longitude": -81.4407
+  },
+  "preset": "phone-iphone",
+  "theme": "dark",
+  "fps": 30,
+  "steps": [
+    { "action": "goto", "path": "/round/new", "wait": 450 },
+    {
+      "action": "tap",
+      "label": "Simulator",
+      "target": { "role": "radio", "name": "Simulator" },
+      "glideMs": 320,
+      "pressMs": 150,
+      "holdAfter": 220
+    },
+    {
+      "action": "tap",
+      "label": "Sim Venues Near Me",
+      "target": "button:has-text('Sim Venues Near Me')",
+      "glideMs": 360,
+      "pressMs": 160,
+      "holdAfter": 650
+    },
+    {
+      "action": "tap",
+      "label": "Pick X-Golf",
+      "target": "button:has-text('X-Golf')",
+      "glideMs": 340,
+      "pressMs": 150,
+      "holdAfter": 120
+    },
+    {
+      "action": "tap",
+      "label": "Start Round",
+      "target": { "role": "button", "name": "Start Round" },
+      "waitForUrl": "**/play**",
+      "glideMs": 260,
+      "pressMs": 140,
+      "holdAfter": 520
+    },
+    {
+      "action": "tap",
+      "label": "Solid Contact",
+      "target": "button:has-text('Solid Contact')",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "tap",
+      "label": "Hit My Target",
+      "target": "button:has-text('Hit My Target')",
+      "glideMs": 360,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "scroll",
+      "y": 310,
+      "durationMs": 460,
+      "wait": 240
+    },
+    {
+      "action": "tap",
+      "label": "Hole Feel 5",
+      "target": "[role='radiogroup'] [role='radio']:nth-child(5)",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 360
+    },
+    {
+      "action": "tap",
+      "label": "Hole 2",
+      "target": { "role": "button", "name": "Hole 2" },
+      "glideMs": 360,
+      "pressMs": 160,
+      "holdAfter": 450
+    },
+    {
+      "action": "tap",
+      "label": "Fairway Hit",
+      "target": "button:has-text('Fairway Hit')",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 340
+    },
+    {
+      "action": "tap",
+      "label": "No 3-Putt",
+      "target": "button:has-text('No 3-Putt')",
+      "glideMs": 360,
+      "pressMs": 170,
+      "holdAfter": 360
+    },
+    {
+      "action": "scroll",
+      "y": 310,
+      "durationMs": 460,
+      "wait": 240
+    },
+    {
+      "action": "tap",
+      "label": "Hole Feel 4",
+      "target": "[role='radiogroup'] [role='radio']:nth-child(4)",
+      "glideMs": 380,
+      "pressMs": 170,
+      "holdAfter": 600
+    }
+  ]
+}
