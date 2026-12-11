@@ -67,9 +67,9 @@ function TopHeadlineBeat({
     <div
       style={{
         position: "absolute",
-        top: 195,
-        left: 64,
-        right: 64,
+        top: 182,
+        left: 56,
+        right: 56,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -84,13 +84,13 @@ function TopHeadlineBeat({
       {eyebrow && (
         <div
           style={{
-            marginBottom: 10,
-            padding: "6px 18px",
+            marginBottom: 8,
+            padding: "5px 16px",
             borderRadius: 999,
             background: `${accent}24`,
             border: `1.5px solid ${accent}`,
             color: accent === "#10b981" ? "#6ee7b7" : "#e9b3ff",
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: 800,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -101,10 +101,10 @@ function TopHeadlineBeat({
       )}
       <div
         style={{
-          fontSize: 64,
+          fontSize: 52,
           fontWeight: 900,
           letterSpacing: "-0.03em",
-          lineHeight: 1.04,
+          lineHeight: 1.05,
           color: "#ffffff",
           textShadow: "0 10px 30px rgba(0,0,0,0.65)",
         }}
@@ -115,10 +115,10 @@ function TopHeadlineBeat({
         <div
           style={{
             marginTop: 6,
-            fontSize: 40,
+            fontSize: 34,
             fontWeight: 800,
             letterSpacing: "-0.02em",
-            lineHeight: 1.15,
+            lineHeight: 1.14,
             color: "#6ee7b7",
           }}
         >
@@ -232,12 +232,12 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   }
 
   const screenAspect = plateWidth / plateHeight;
-  const screenW = 548;
+  const screenW = 532;
   const screenH = Math.round(screenW / screenAspect);
 
-  // Phone anchored in the lower-middle safe zone (above bottom 380px social UI)
+  // Phone anchored in the lower-middle safe zone (clear of top headlines and bottom 380px social UI)
   const phoneScale = 1 - outroProgress * 0.16 + tapBounce * 0.01;
-  const phoneTop = interpolate(phoneEnter, [0, 1], [470, 445]) - outroProgress * 195;
+  const phoneTop = interpolate(phoneEnter, [0, 1], [490, 465]) - outroProgress * 205;
 
   const tapEvents = events.filter((e) => e.type === "tap");
   const scrollEvents = events.filter((e) => e.type === "scroll");
