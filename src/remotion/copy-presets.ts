@@ -97,4 +97,14 @@ export const SIM_COPY_PRESETS: Record<string, SimCopyPreset> = {
     b3Line1: "Capture your shining moments",
     b3Line2: "no matter where you play.",
   },
+  "career-trophies": {
+    b1Eyebrow: "New Trophies",
+    b1Line1: "Every milestone gets celebrated.",
+    b1Line2: "No scorecard stress required",
+    b2Eyebrow: "Unlocked",
+    b2Line1: "Unwrap your wins as you play.",
+    b2Line2: "From first birdie to pure streaks",
+    b3Line1: "Build a trophy case you're proud of",
+    b3Line2: "one round at a time.",
+  },
 };

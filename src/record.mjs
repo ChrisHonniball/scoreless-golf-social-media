@@ -15,6 +15,7 @@ import { chromium } from "playwright";
 import { DEFAULT_PRESET, getPreset } from "./presets.mjs";
 import { renderMp4FromFrames } from "./render.mjs";
 import { resetInProgressRounds } from "./reset-in-progress.mjs";
+import { unwrapRecentTrophies } from "./reset-trophies.mjs";
 import { ensureSimVenue } from "./seed-sim-venue.mjs";
 import {
   dragScroll,
@@ -109,6 +110,9 @@ async function main() {
       const authJson = await res.json();
       if (storyboard.cleanInProgressRounds && authJson.userId) {
         await resetInProgressRounds(authJson.userId, appDir);
+      }
+      if (storyboard.unwrapTrophies && authJson.userId) {
+        await unwrapRecentTrophies(authJson.userId, storyboard.unwrapTrophies, appDir);
       }
       if (storyboard.ensureSimVenue) {
         await ensureSimVenue(storyboard.ensureSimVenue, appDir);
