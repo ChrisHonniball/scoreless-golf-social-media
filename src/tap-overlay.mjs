@@ -18,10 +18,16 @@ export const TAP_INIT_SCRIPT = `(() => {
     }
     #sg-social-tap {
       position: fixed;
+      inset: auto;
       left: 50%;
       top: 72%;
       width: 34px;
       height: 34px;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      overflow: visible;
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 2147483647;
@@ -58,6 +64,14 @@ export const TAP_INIT_SCRIPT = `(() => {
   let curY = window.innerHeight * 0.72;
   let moveAnim = 0;
 
+  function promoteTopLayer(el) {
+    if (!el || typeof el.showPopover !== "function") return;
+    try {
+      if (el.matches(":popover-open")) el.hidePopover();
+      el.showPopover();
+    } catch {}
+  }
+
   function ensure() {
     if (!document.head.contains(style)) document.head.appendChild(style);
     let el = document.getElementById("sg-social-tap");
@@ -65,11 +79,13 @@ export const TAP_INIT_SCRIPT = `(() => {
       el = document.createElement("div");
       el.id = "sg-social-tap";
       el.setAttribute("aria-hidden", "true");
+      el.setAttribute("popover", "manual");
       el.innerHTML = '<span class="sg-dot"></span><span class="sg-ping"></span>';
       el.style.left = curX + "px";
       el.style.top = curY + "px";
       document.body.appendChild(el);
     }
+    promoteTopLayer(el);
     return el;
   }
 
