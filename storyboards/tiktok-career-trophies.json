@@ -11,25 +11,28 @@
       "action": "tap",
       "label": "Open",
       "target": { "role": "button", "name": "Open", "exact": true },
-      "glideMs": 360,
-      "pressMs": 170,
-      "holdAfter": 500
+      "noScroll": true,
+      "glideMs": 320,
+      "pressMs": 100,
+      "holdAfter": 420
     },
     {
       "action": "tap",
       "label": "Open All",
       "target": { "role": "button", "name": "Open All" },
-      "glideMs": 340,
-      "pressMs": 170,
-      "holdAfter": 9000
+      "noScroll": true,
+      "glideMs": 300,
+      "pressMs": 100,
+      "holdAfter": 6400
     },
     {
       "action": "tap",
       "label": "View Trophies",
       "target": { "role": "link", "name": "View Trophies", "exact": true },
+      "noScroll": true,
       "waitForUrl": "**/trophies**",
-      "glideMs": 360,
-      "pressMs": 170,
+      "glideMs": 280,
+      "pressMs": 100,
       "holdAfter": 650
     },
     {

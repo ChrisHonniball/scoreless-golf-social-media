@@ -227,7 +227,7 @@ async function main() {
           let box = await loc.boundingBox();
           if (!box) throw new Error(`Target has no bounding box: ${JSON.stringify(step.target)}`);
 
-          const outOfView = box.y < 70 || box.y + box.height > vp.viewport.height - 90;
+          const outOfView = !step.noScroll && (box.y < 70 || box.y + box.height > vp.viewport.height - 90);
           if (outOfView) {
             const deltaY = box.y + box.height / 2 - vp.viewport.height * 0.5;
             events.push({ type: "scroll", sec: nowSec(), frameIdx: curFrameIdx(), deltaY });
@@ -250,7 +250,7 @@ async function main() {
           }
 
           await moveTapTo(page, cx, cy, step.glideMs ?? 420);
-          await pulseTap(page, step.pressMs ?? 190);
+          await pulseTap(page, step.pressMs ?? 100);
           events.push({
             type: "tap",
             sec: nowSec(),
