@@ -11,3 +11,12 @@
   1. New clips are added with `9x16` + `4x5` paths, Drive folder link, draft caption/hashtags, and `status: draft`.
   2. Both Gemini and Claude can review `campaigns/<campaign>.md` directly in Git and add tagged notes (`[Gemini]` / `[Claude]`), updating `status` to `reviewed` without Chris relaying messages between chats.
   3. Once Chris approves entries (`status: approved`), Claude uses its Buffer integration to create drafts/scheduled posts from `exports/` or Google Drive and updates `status: scheduled` with the scheduled date and channels.
+
+## Mission Control & GitHub Queue SOP
+
+This repo is tracked on Mission Control's **Flight Deck** (`http://mission-control.localhost:3999/#deck`) via the shared `gh-issue-queue` workflow (`~/dotfiles/agents/skills/gh-issue-queue/queue.mjs`).
+
+- Track any campaign task, clip request, or decision that needs Chris's input or sign-off as a GitHub issue in `ChrisHonniball/scoreless-golf-social-media` using the standard lowercase labels (`agent: go`, `agent: discuss`, `chris: question`, `chris: review`, `status: approved`, `claude`, `gemini`).
+- When an agent needs Chris to review exported clips, captions, or a campaign plan, label the issue `chris: review` (with direct links to the Drive folder, `exports/` path, or `campaigns/<campaign>.md`) so it appears automatically under **Needs You** on Flight Deck.
+- When Chris approves or closes a `chris: review` item in chat, remove `chris: review` (and close the issue if done) so Flight Deck clears automatically.
+- Group upcoming launches or campaigns into GitHub Milestones so Flight Deck tracks campaign progress on its milestone gauge.
