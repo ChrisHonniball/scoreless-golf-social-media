@@ -19,8 +19,8 @@ const POSTS = [
     plate: "out/tiktok-setup-play-plate.mp4",
     seekSec: 9.2,
     eyebrow: "Mental Reset",
-    headline: "Your scorecard remembers the 8.",
-    subline: "You should remember the pure 7-iron.",
+    headline: "Remember the pure 7-iron.",
+    subline: "Your wins, every hole.",
     accent: "#10b981",
   },
   {
@@ -47,7 +47,7 @@ const POSTS = [
     seekSec: 8.4,
     eyebrow: "Trophies",
     headline: "Every milestone gets celebrated.",
-    subline: "No scorecard stress required.",
+    subline: "Works alongside your scorecard.",
     accent: "#ac2bfb",
   },
 ];
