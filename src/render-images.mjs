@@ -44,7 +44,7 @@ const POSTS = [
   {
     out: "exports/beta-launch/images/post-4x5-career-trophies.png",
     plate: "out/tiktok-career-trophies-plate.mp4",
-    seekSec: 5.0,
+    seekSec: 11.5,
     eyebrow: "Trophies",
     headline: "Every milestone gets celebrated.",
     subline: "No scorecard stress required.",

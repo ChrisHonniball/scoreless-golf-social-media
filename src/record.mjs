@@ -64,7 +64,12 @@ function resolveLocator(page, target) {
   if (typeof target === "string") return page.locator(target).first();
   if (target && typeof target === "object") {
     if (target.role) {
-      return page.getByRole(target.role, target.name ? { name: target.name } : undefined).first();
+      return page
+        .getByRole(
+          target.role,
+          target.name ? { name: target.name, exact: Boolean(target.exact) } : undefined,
+        )
+        .first();
     }
     if (target.text) return page.getByText(target.text).first();
     if (target.label) return page.getByLabel(target.label).first();

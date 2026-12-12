@@ -9,16 +9,24 @@
     { "action": "goto", "path": "/career", "wait": 550 },
     {
       "action": "tap",
+      "label": "Open",
+      "target": { "role": "button", "name": "Open", "exact": true },
+      "glideMs": 360,
+      "pressMs": 170,
+      "holdAfter": 500
+    },
+    {
+      "action": "tap",
       "label": "Open All",
       "target": { "role": "button", "name": "Open All" },
-      "glideMs": 380,
+      "glideMs": 340,
       "pressMs": 170,
       "holdAfter": 9000
     },
     {
       "action": "tap",
       "label": "View Trophies",
-      "target": { "role": "link", "name": "View Trophies" },
+      "target": { "role": "link", "name": "View Trophies", "exact": true },
       "waitForUrl": "**/trophies**",
       "glideMs": 360,
       "pressMs": 170,
