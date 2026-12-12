@@ -11,7 +11,29 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Channels** (Chris, 2026-12-11): only the channels connected in Buffer: Instagram (Reels and Feed), TikTok and YouTube Shorts. LinkedIn and X are dropped for this campaign.
 - **Scheduling in waves** (Chris, 2026-12-11): Buffer's plan holds at most 10 scheduled posts at once, so Claude schedules one week at a time (about 8 to 10 posts) and queues the next week once the previous one has gone out.
 - **Positive only** (Chris, 2026-12-11): captions and on-screen text follow the app's positive-only rule. Lead with the win; never name a score, a bad hole or a miss.
+- **One Instagram post per video** (Chris, 2026-12-12): a video that goes out as an IG Reel (`9x16`) is not also posted to IG Feed, since Instagram holds back the same video posted twice to one account. The `4x5` file is used for IG Feed only where there is no Reel (entry 3). With this, every week is exactly 10 posts, Buffer's scheduled-post limit.
 - **Beta link**: every caption names `scorelessgolf.com/beta`, since YouTube Shorts has no bio link.
+
+- **Start date**: TBD, set together with the beta launch (Chris, 2026-12-12).
+
+## Posting Schedule (Claude, 2026-12-12)
+
+Times are US Eastern (the Buffer account's time zone, and where most early golfers are). Based on Buffer's 2026 study of 52M+ posts (9.6M Instagram, 7.1M TikTok, 1.8M YouTube): Instagram peaks Thursday 9 AM, Wednesday 12 PM and Wednesday 6 PM; TikTok's strongest day is Saturday and its strongest slot Sunday 9 AM; YouTube Shorts peaks Friday 4 PM. Other studies (Sprout Social, Iconosquare) disagree, so treat these as a starting point and adjust from our own numbers.
+
+Each week:
+- **Video 1, Wednesday**: YT Shorts 4 PM, IG 6 PM, TikTok 7 PM (midweek evening, after work).
+- **Image post, Thursday**: IG Feed 9 AM (Instagram's top slot).
+- **Video 2, Friday**: YT Shorts 4 PM, IG 6 PM, TikTok 7 PM (planning the weekend, sim bookings).
+- **Video 3, Sunday**: TikTok 9 AM, IG 9:30 AM, YT Shorts 10 AM (weekend golfers scrolling before a sim session or round).
+
+Order within a week follows the entry numbers (first video Wednesday, second Friday, third Sunday, image Thursday).
+
+Winter notes:
+- Lead with sim and indoor clips while courses are closed; the order already puts sim content in weeks 1 to 3.
+- Avoid starting between December 20 and January 1, when holiday posts crowd feeds. Early to mid January (new year goals, sim leagues, the PGA Show buzz late in the month) is a stronger window if the beta is ready.
+- Growth will be slow in winter; the first 4 weeks are for finding which hooks land, not for reach.
+
+Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform and slot, and moves the weakest slot toward whatever is working. Repeat after week 4.
 
 ---
 
@@ -21,12 +43,12 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-setup-play-demo.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-setup-play-demo.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   Golf is more than your total score. ScorelessGolf works alongside your scorecard to capture your wins and shining moments on every hole. Join the beta: scorelessgolf.com/beta #golf #golflife #golfapp #scorelessgolf
 - **Review Notes**:
   - [Gemini] Strongest all-around opener for Week 1 Day 1; dark mode On-Course at Augusta Country Club.
-  - [Claude] LinkedIn swapped for IG Feed (`4x5`). Caption now names the beta link instead of "link in bio" so it works on YT Shorts.
+  - [Claude] LinkedIn dropped. Caption now names the beta link instead of "link in bio" so it works on YT Shorts.
 
 ### 2. Simulator Works Too (`xgolf-sim`, Video)
 - **Status**: `reviewed`
@@ -64,22 +86,22 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 
 ## Week 2 (3 Videos + 1 Image Post)
 
-### 5. One Bad Hole Mental Reset (`bad-hole-reset`, Video)
+### 5. Shot Worth Keeping (`bad-hole-reset`, Video)
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-bad-hole-reset.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-bad-hole-reset.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   Every round has a shot worth keeping. Find it, tap it, and take it home with you. Join the beta: scorelessgolf.com/beta #golfmindset #golftips #golfers #scorelessgolf
 - **Review Notes**:
   - [Gemini] High-relatability emotional hook for Week 2.
-  - [Claude] Caption was almost identical to entry 4 and named the 8 and a blow-up hole; rewritten as a positive hook. X swapped for IG Feed (`4x5`). The slug `bad-hole-reset` suggests the clip's on-screen text leans on the bad hole too: check it and re-render if so. Consider renaming the entry to "Shot Worth Keeping".
+  - [Claude] Caption was almost identical to entry 4 and named the 8 and a blow-up hole; rewritten as a positive hook. X dropped. The slug `bad-hole-reset` suggests the clip's on-screen text leans on the bad hole too: check it and re-render if so. Consider renaming the entry to "Shot Worth Keeping".
 
 ### 6. Light-Mode Twilight 9 (`twilight-nine`, Video)
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-twilight-nine.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-twilight-nine.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   Not every round is about the number. On a quick twilight 9, track what's actually clicking and capture your shining moments. Join the beta: scorelessgolf.com/beta #twilightgolf #9holes #golfapp #scorelessgolf
 - **Review Notes**:
@@ -90,12 +112,12 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-career-trophies.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-career-trophies.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   Every milestone on the course gets celebrated. Unwrap trophies as you stack wins across your rounds. Join the beta: scorelessgolf.com/beta #golf #golfapp #golfmilestones #scorelessgolf
 - **Review Notes**:
   - [Gemini] Live `/career` `Open All` trophy-unwrapping animation into `/trophies`.
-  - [Claude] LinkedIn swapped for IG Feed (`4x5`). Dropped "no scorecard stress required" (the campaign says ScorelessGolf works alongside the scorecard). Beta link added.
+  - [Claude] LinkedIn dropped. Dropped "no scorecard stress required" (the campaign says ScorelessGolf works alongside the scorecard). Beta link added.
 
 ### 8. Simulator Mode (`post-4x5-sim-season`, Image/Text Post)
 - **Status**: `reviewed`
@@ -122,7 +144,7 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
   - [Gemini] Seasonal indoor hook.
   - [Claude] Opening line now leads with the win. Beta link added. Close in theme to entries 2 and 8; fine for a winter push, but Week 3 could swap it for a course clip if variety drops.
 
-### 10. No Need to Break 90 (`beginner-friendly`, Video)
+### 10. Love How You Played (`beginner-friendly`, Video)
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-beginner-friendly.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-beginner-friendly.mp4`
@@ -137,12 +159,12 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-paid-to-be-here.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-paid-to-be-here.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   You're out here, so remember the good shots. Join the beta: scorelessgolf.com/beta #golfhumor #weekendgolf #golflife #scorelessgolf
 - **Review Notes**:
   - [Gemini] Lighter, punchy hook.
-  - [Claude] X swapped for YT Shorts and IG Feed (`4x5`). Softened "You paid to be out here" so it doesn't read as a complaint. Beta link added.
+  - [Claude] X dropped. Softened "You paid to be out here" so it doesn't read as a complaint. Beta link added.
 
 ### 12. Twilight 9 (`post-4x5-light-twilight`, Image/Text Post)
 - **Status**: `reviewed`
@@ -173,18 +195,18 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-confidence-builder.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-confidence-builder.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   Confidence comes from remembering what worked. Build it on your small wins, every hole. Join the beta: scorelessgolf.com/beta #golfpsychology #mentalgolf #golfers #scorelessgolf
 - **Review Notes**:
   - [Gemini] Positions ScorelessGolf as a mental-game confidence tool.
-  - [Claude] Removed "not replaying what didn't". LinkedIn swapped for YT Shorts and IG Feed (`4x5`). Beta link added.
+  - [Claude] Removed "not replaying what didn't". LinkedIn dropped. Beta link added.
 
 ### 15. Once-a-Month Weekend Golfer (`once-a-month`, Video)
 - **Status**: `reviewed`
 - **9x16**: `exports/beta-launch/9x16/tiktok-once-a-month.mp4`
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-once-a-month.mp4`
-- **Platforms**: TikTok, IG Reels, YT Shorts, IG Feed (`4x5`)
+- **Platforms**: TikTok, IG Reels, YT Shorts
 - **Proposed Caption**:
   Only play once a month? Celebrate the shots you flushed and enjoy every round you get. Join the beta: scorelessgolf.com/beta #weekendgolfer #casualgolf #golffun #scorelessgolf
 - **Review Notes**:
