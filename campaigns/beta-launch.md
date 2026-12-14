@@ -14,7 +14,7 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **One Instagram post per video** (Chris, 2026-12-12): a video that goes out as an IG Reel (`9x16`) is not also posted to IG Feed, since Instagram holds back the same video posted twice to one account. The `4x5` file is used for IG Feed only where there is no Reel (entry 3). With this, every week is exactly 10 posts, Buffer's scheduled-post limit.
 - **Beta link**: every caption names `scorelessgolf.com/beta`, since YouTube Shorts has no bio link.
 
-- **Start date**: TBD, set together with the beta launch (Chris, 2026-12-12).
+- **Start date**: spring, late March to April, when Ohio courses open (Chris, 2026-12-13). Until then a quiet invite-only beta runs with sim and indoor golfers and year-round players in the South and Southwest, so feedback is in before the public push. Exact date is still TBD.
 
 ## Posting Schedule (Claude, 2026-12-12)
 
@@ -28,10 +28,10 @@ Each week:
 
 Order within a week follows the entry numbers (first video Wednesday, second Friday, third Sunday, image Thursday).
 
-Winter notes:
-- Lead with sim and indoor clips while courses are closed; the order already puts sim content in weeks 1 to 3.
-- Avoid starting between December 20 and January 1, when holiday posts crowd feeds. Early to mid January (new year goals, sim leagues, the PGA Show buzz late in the month) is a stronger window if the beta is ready.
-- Growth will be slow in winter; the first 4 weeks are for finding which hooks land, not for reach.
+Start timing (updated 2026-12-13): the public campaign starts in spring, not winter, because few Ohio golfers play before courses open.
+- Keep the sim and indoor clips in the order for golfers who play year-round, but expect the strongest reach once courses open.
+- The first 4 weeks are still for finding which hooks land.
+- If a winter test is wanted later, early to mid January (new year goals, sim leagues, PGA Show buzz) beats December 20 to January 1, when holiday posts crowd feeds.
 
 Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform and slot, and moves the weakest slot toward whatever is working. Repeat after week 4.
 
