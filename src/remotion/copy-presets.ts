@@ -1,10 +1,14 @@
 export type PromoCopyPreset = {
+  hookEyebrow?: string;
   hookWords?: [string, string, string];
   setupKicker?: string;
   setupTitle?: string;
   winsKicker?: string;
   winsTitle?: string;
+  feelKicker?: string;
   feelTitle?: string;
+  outroBadge?: string;
+  outroCta?: string;
 };
 
 export type SimCopyPreset = {
@@ -20,6 +24,18 @@ export type SimCopyPreset = {
 };
 
 export const PROMO_COPY_PRESETS: Record<string, PromoCopyPreset> = {
+  "beta-coming-soon": {
+    hookEyebrow: "COMING SOON · JAN 4",
+    hookWords: ["FULL BETA", "OPENS", "JAN 4."],
+    setupKicker: "Coming Soon",
+    setupTitle: "Only the good shots.",
+    winsKicker: "Small Wins",
+    winsTitle: "Stack your wins, every hole.",
+    feelKicker: "Full Beta · Jan 4",
+    feelTitle: "Capture your shining moments",
+    outroBadge: "FULL BETA · JANUARY 4",
+    outroCta: "scorelessgolf.com/beta",
+  },
   "bad-hole-reset": {
     hookWords: ["ONE", "GREAT", "SHOT."],
     setupKicker: "Mental Reset",

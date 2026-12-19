@@ -29,10 +29,12 @@ const HOOK_FRAMES = 52;
 function FeedHook({
   frame,
   fps,
+  eyebrow,
   words = ["MORE", "THAN YOUR", "SCORE."],
 }: {
   frame: number;
   fps: number;
+  eyebrow?: string;
   words?: [string, string, string];
 }) {
   const exit = interpolate(frame, [56, 70], [1, 0], {
@@ -82,11 +84,32 @@ function FeedHook({
           style={{
             width: 88,
             height: 88,
-            marginBottom: 18,
+            marginBottom: eyebrow ? 12 : 18,
             opacity: logoSpring,
             transform: `scale(${0.7 + logoSpring * 0.3})`,
           }}
         />
+        {eyebrow && (
+          <div
+            style={{
+              marginBottom: 12,
+              padding: "7px 22px",
+              borderRadius: 999,
+              background: "rgba(16, 185, 129, 0.16)",
+              border: "1.5px solid #10b981",
+              color: "#6ee7b7",
+              fontSize: 22,
+              fontWeight: 800,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              opacity: logoSpring,
+              transform: `scale(${0.85 + logoSpring * 0.15})`,
+              boxShadow: "0 0 26px rgba(16, 185, 129, 0.3)",
+            }}
+          >
+            {eyebrow}
+          </div>
+        )}
         {words.map((w, idx) => {
           const s = spring({
             fps,
@@ -340,7 +363,12 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
         );
       })}
 
-      <FeedHook frame={frame} fps={fps} words={copy?.hookWords} />
+      <FeedHook
+        frame={frame}
+        fps={fps}
+        eyebrow={copy?.hookEyebrow}
+        words={copy?.hookWords}
+      />
 
       {frame >= HOOK_FRAMES - 2 && (
         <AbsoluteFill
@@ -476,6 +504,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
           fps={fps}
           startFrame={HOOK_FRAMES + Math.round(feelTap.sec * fps) - 6}
           durationFrames={85}
+          kicker={copy?.feelKicker}
           title={copy?.feelTitle ?? "Capture your shining moments"}
           accent="#ac2bfb"
           top={56}
@@ -486,13 +515,13 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
         <div
           style={{
             position: "absolute",
-            bottom: 72,
+            bottom: 64,
             left: 0,
             right: 0,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 20,
+            gap: copy?.outroBadge ? 14 : 20,
             opacity: outroProgress,
             transform: `translateY(${(1 - outroProgress) * 40}px)`,
             fontFamily:
@@ -516,6 +545,23 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
               style={{ height: 44, width: "auto" }}
             />
           </div>
+          {copy?.outroBadge && (
+            <div
+              style={{
+                padding: "6px 20px",
+                borderRadius: 999,
+                background: "rgba(172, 43, 251, 0.18)",
+                border: "1.5px solid #ac2bfb",
+                color: "#e9b3ff",
+                fontSize: 20,
+                fontWeight: 800,
+                letterSpacing: "0.09em",
+                textTransform: "uppercase",
+              }}
+            >
+              {copy.outroBadge}
+            </div>
+          )}
           <div
             style={{
               padding: "14px 36px",
@@ -527,7 +573,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
               boxShadow: "0 12px 36px rgba(16, 185, 129, 0.5)",
             }}
           >
-            Get Early Access
+            {copy?.outroCta ?? "Get Early Access"}
           </div>
         </div>
       )}

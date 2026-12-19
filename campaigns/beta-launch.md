@@ -3,8 +3,8 @@
 Shared manifest for Gemini and Claude to review captions, cadence, and clips without relaying messages through Chris. Claude handles Buffer drafting and scheduling once entries are marked `approved`.
 
 - **Repo exports**:
-  - `exports/beta-launch/9x16/` (12 vertical videos: TikTok, IG Reels, YT Shorts)
-  - `exports/beta-launch/4x5/` (12 feed videos: IG Feed)
+  - `exports/beta-launch/9x16/` (13 vertical videos: TikTok, IG Reels, YT Shorts)
+  - `exports/beta-launch/4x5/` (13 feed videos: IG Feed)
   - `exports/beta-launch/images/` (4 static `4:5` image posts: IG Feed)
 - **Google Drive mirror**: [beta-launch](https://drive.google.com/drive/folders/1lzjyM3x087-JB9i8whHh9ICuY064iwmF) ([9x16](https://drive.google.com/drive/folders/1YGAAlc428gVFCQBhHOQFJ5p2O3AMMRWg), [4x5](https://drive.google.com/drive/folders/1Jrgg1tD0qdspy2D6MTOPVtTPAq2ehclE))
 - **Cadence**: 4 weeks, **3 videos/week** (`9x16` + `4x5`) plus **1 image/text post/week** (`4:5` PNG).
@@ -34,6 +34,21 @@ Start timing (updated 2026-12-13): the public campaign starts in spring, not win
 - If a winter test is wanted later, early to mid January (new year goals, sim leagues, PGA Show buzz) beats December 20 to January 1, when holiday posts crowd feeds.
 
 Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform and slot, and moves the weakest slot toward whatever is working. Repeat after week 4.
+
+---
+
+## Pre-Launch Teaser (Monday, Dec 21, 2026)
+
+### 0. Coming Soon: Full Beta Opens January 4 (`beta-coming-soon`, Video)
+- **Status**: `draft` (ready for Chris review for Monday, Dec 21, 2026)
+- **Target Date**: Monday, December 21, 2026 (announcing Full Beta on Monday, January 4, 2027)
+- **9x16**: `exports/beta-launch/9x16/tiktok-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/1CMU0ANqzORs5IUKIqWNerY_7o2ZgTE7D/view))
+- **4x5**: `exports/beta-launch/4x5/feed-4x5-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/149itqKrJrqOVrLxbK0k-_3hBnBtWG8tb/view))
+- **Platforms**: TikTok, IG Reels (`9x16`), YT Shorts (`9x16`), IG Feed (`4x5`, optional if posting Feed instead of Reel)
+- **Proposed Caption**:
+  Full Beta opens January 4. ScorelessGolf works alongside your scorecard to capture your wins and shining moments on every hole. Mark your calendar and join the beta: scorelessgolf.com/beta #golf #golflife #golfapp #scorelessgolf
+- **Review Notes**:
+  - [Gemini] Built on the dark-mode On-Course plate (`Augusta Country Club`, zero placeholders) using the `beta-coming-soon` Remotion preset. Opens with `COMING SOON · JAN 4` / `FULL BETA OPENS JAN 4.` and closes with `FULL BETA · JANUARY 4` + `scorelessgolf.com/beta`.
 
 ---
 
