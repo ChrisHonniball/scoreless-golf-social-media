@@ -40,7 +40,7 @@ Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform a
 ## Pre-Launch Teaser (Monday, Dec 21, 2026)
 
 ### 0. Coming Soon: Full Beta Opens January 4 (`beta-coming-soon`, Video)
-- **Status**: `draft` (ready for Chris review for Monday, Dec 21, 2026)
+- **Status**: `scheduled` (Chris approved the 9x16, 2026-12-18; Buffer, US Eastern, Monday Dec 21, 2026: YT Shorts 4 PM, IG Reel 6 PM, TikTok 7 PM; the 4x5 is not scheduled)
 - **Target Date**: Monday, December 21, 2026 (announcing Full Beta on Monday, January 4, 2027)
 - **9x16**: `exports/beta-launch/9x16/tiktok-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/1CMU0ANqzORs5IUKIqWNerY_7o2ZgTE7D/view))
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/149itqKrJrqOVrLxbK0k-_3hBnBtWG8tb/view))
