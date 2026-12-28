@@ -15,6 +15,7 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Beta link**: every caption names `scorelessgolf.com/beta`, since YouTube Shorts has no bio link.
 
 - **Start date**: spring, late March to April, when Ohio courses open (Chris, 2026-12-13). Until then a quiet invite-only beta runs with sim and indoor golfers and year-round players in the South and Southwest, so feedback is in before the public push. Exact date is still TBD.
+- **Public beta postponed** (Chris, 2026-12-28): there are no funds for a proper lawyer review ([issue #282](https://github.com/ChrisHonniball/scoreless-golf-webapp/issues/282)) right now. The public beta waits until spring or later, after that review is funded. No new date is set; don't announce one.
 
 ## Posting Schedule (Claude, 2026-12-12)
 
@@ -39,16 +40,13 @@ Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform a
 
 ## Pre-Launch Teaser (Monday, Dec 21, 2026)
 
-### 0. Coming Soon: Full Beta Opens January 4 (`beta-coming-soon`, Video)
-- **Status**: `scheduled` (Chris approved the 9x16, 2026-12-18; Buffer, US Eastern, Monday Dec 21, 2026: YT Shorts 4 PM, IG Reel 6 PM, TikTok 7 PM; the 4x5 is not scheduled)
-- **Target Date**: Monday, December 21, 2026 (announcing Full Beta on Monday, January 4, 2027)
+### 0. Coming Soon teaser (`beta-coming-soon`, Video)
+- **Status**: `sent`, now out of date. It announced a public beta date that has since been postponed (Chris, 2026-12-28). Don't repost or reuse either file; the 4x5 was never posted.
+- **Sent** (US Eastern, Monday Dec 21, 2026): [YouTube Short](https://www.youtube.com/shorts/AcQrOSBMXMQ) 4 PM, [Instagram Reel](https://www.instagram.com/reel/DhOnf-vtRK0/) 6 PM, [TikTok](https://www.tiktok.com/@scorelessgolf/video/7721912203070197006) 7 PM
 - **9x16**: `exports/beta-launch/9x16/tiktok-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/1CMU0ANqzORs5IUKIqWNerY_7o2ZgTE7D/view))
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/149itqKrJrqOVrLxbK0k-_3hBnBtWG8tb/view))
-- **Platforms**: TikTok, IG Reels (`9x16`), YT Shorts (`9x16`), IG Feed (`4x5`, optional if posting Feed instead of Reel)
-- **Proposed Caption**:
+- **Caption as sent**:
   Full Beta opens January 4. ScorelessGolf works alongside your scorecard to capture your wins and shining moments on every hole. Mark your calendar and join the beta: scorelessgolf.com/beta #golf #golflife #golfapp #scorelessgolf
-- **Review Notes**:
-  - [Gemini] Built on the dark-mode On-Course plate (`Augusta Country Club`, zero placeholders) using the `beta-coming-soon` Remotion preset. Opens with `COMING SOON · JAN 4` / `FULL BETA OPENS JAN 4.` and closes with `FULL BETA · JANUARY 4` + `scorelessgolf.com/beta`.
 
 ---
 

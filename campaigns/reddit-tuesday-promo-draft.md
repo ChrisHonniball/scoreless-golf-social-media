@@ -1,8 +1,8 @@
 # r/golf Weekly [Tuesday] Self Promotion Thread: Working Draft
 
-Target: `r/golf` weekly `[Tuesday] Self Promotion Thread`, first planned post Tuesday, Jan 5, 2027 (the day after the full beta launch on Monday, Jan 4, 2027).
+Target: `r/golf` weekly `[Tuesday] Self Promotion Thread`. No post date: the first one is the Tuesday after public beta signups actually open.
 
-Status: working draft. Chris will refine it closer to launch.
+Status: **on hold** (2026-12-28). The public beta is postponed until spring or later, after a lawyer review is funded. Don't post this while the draft's "public beta is now live" line is untrue. Chris will refine it closer to launch.
 
 ## Draft text
 
