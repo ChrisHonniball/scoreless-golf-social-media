@@ -14,8 +14,8 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **One Instagram post per video** (Chris, 2026-12-12): a video that goes out as an IG Reel (`9x16`) is not also posted to IG Feed, since Instagram holds back the same video posted twice to one account. The `4x5` file is used for IG Feed only where there is no Reel (entry 3). With this, every week is exactly 10 posts, Buffer's scheduled-post limit.
 - **Beta link**: every caption names `scorelessgolf.com/beta`, since YouTube Shorts has no bio link.
 
-- **Start date**: spring, late March to April, when Ohio courses open (Chris, 2026-12-13). Until then a quiet invite-only beta runs with sim and indoor golfers and year-round players in the South and Southwest, so feedback is in before the public push. Exact date is still TBD.
-- **Public beta postponed** (Chris, 2026-12-28): there are no funds for a proper lawyer review ([issue #282](https://github.com/ChrisHonniball/scoreless-golf-webapp/issues/282)) right now. The public beta waits until spring or later, after that review is funded. No new date is set; don't announce one.
+- **Start date**: spring, late March to April, when Ohio courses open (Chris, 2026-12-13). Exact date is still TBD.
+- **Betas postponed** (Chris, 2026-12-28): there are no funds for a proper lawyer review ([issue #282](https://github.com/ChrisHonniball/scoreless-golf-webapp/issues/282)) right now. Both the public beta and the quiet invite-only winter beta wait until that review is done, so the public beta is spring at the earliest. Until then, only a very limited closed test with a few people may happen. No new date is set; don't announce one.
 
 ## Posting Schedule (Claude, 2026-12-12)
 
@@ -41,7 +41,7 @@ Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform a
 ## Pre-Launch Teaser (Monday, Dec 21, 2026)
 
 ### 0. Coming Soon teaser (`beta-coming-soon`, Video)
-- **Status**: `sent`, now out of date. It announced a public beta date that has since been postponed (Chris, 2026-12-28). Don't repost or reuse either file; the 4x5 was never posted.
+- **Status**: `sent`, now out of date. It announced a public beta date that has since been postponed (Chris, 2026-12-28). Don't repost or reuse either file; the 4x5 was never posted. Chris chose to hide the three posts by hand, with no correction post (2026-12-28).
 - **Sent** (US Eastern, Monday Dec 21, 2026): [YouTube Short](https://www.youtube.com/shorts/AcQrOSBMXMQ) 4 PM, [Instagram Reel](https://www.instagram.com/reel/DhOnf-vtRK0/) 6 PM, [TikTok](https://www.tiktok.com/@scorelessgolf/video/7721912203070197006) 7 PM
 - **9x16**: `exports/beta-launch/9x16/tiktok-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/1CMU0ANqzORs5IUKIqWNerY_7o2ZgTE7D/view))
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/149itqKrJrqOVrLxbK0k-_3hBnBtWG8tb/view))
