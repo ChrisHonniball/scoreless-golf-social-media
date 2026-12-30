@@ -14,6 +14,7 @@ import { promisify } from "node:util";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 
+import { normalizeLoudness } from "./loudness.mjs";
 import { ensureSfx } from "./sfx.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -25,6 +26,7 @@ function parseArgs(argv) {
     composition: "ScorelessPromo",
     variant: null,
     copyPreset: null,
+    countdown: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -32,11 +34,12 @@ function parseArgs(argv) {
     else if (a === "--composition") args.composition = argv[++i];
     else if (a === "--variant") args.variant = argv[++i];
     else if (a === "--copy-preset") args.copyPreset = argv[++i];
+    else if (a === "--countdown") args.countdown = true;
     else if (!a.startsWith("-") && !args.plate) args.plate = a;
   }
   if (!args.plate) {
     throw new Error(
-      "Usage: node src/compose-promo.mjs <plate.mp4> [--out out/promo.mp4] [--composition ScorelessPromo] [--variant works-in-sim] [--copy-preset name]",
+      "Usage: node src/compose-promo.mjs <plate.mp4> [--out out/promo.mp4] [--composition ScorelessPromo] [--variant works-in-sim] [--copy-preset name] [--countdown]",
     );
   }
   return args;
@@ -119,6 +122,7 @@ async function main() {
       events,
       ...(cli.variant ? { variant: cli.variant } : {}),
       ...(cli.copyPreset ? { copyPreset: cli.copyPreset } : {}),
+      endCard: cli.countdown ? "countdown" : "live",
     };
 
     const composition = await selectComposition({
@@ -138,7 +142,8 @@ async function main() {
       outputLocation: outPath,
       inputProps,
     });
-    console.log(`Done: ${outPath}`);
+    const loudness = await normalizeLoudness(outPath);
+    console.log(`Done: ${outPath} (${loudness.lufs} LUFS, peak ${loudness.peak} dBFS)`);
   } finally {
     await fs.rm(publicDir, { recursive: true, force: true });
   }

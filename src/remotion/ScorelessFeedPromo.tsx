@@ -12,7 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
-import { PROMO_COPY_PRESETS } from "./copy-presets";
+import { END_CARDS, PROMO_COPY_PRESETS, type EndCard } from "./copy-presets";
 import type { PromoEvent } from "./ScorelessPromo";
 
 export type ScorelessFeedPromoProps = {
@@ -22,6 +22,7 @@ export type ScorelessFeedPromoProps = {
   plateHeight: number;
   events: PromoEvent[];
   copyPreset?: string;
+  endCard?: EndCard;
 };
 
 const HOOK_FRAMES = 52;
@@ -253,6 +254,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
   plateHeight,
   events,
   copyPreset,
+  endCard = "live",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -521,7 +523,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: copy?.outroBadge ? 14 : 20,
+            gap: 14,
             opacity: outroProgress,
             transform: `translateY(${(1 - outroProgress) * 40}px)`,
             fontFamily:
@@ -545,23 +547,21 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
               style={{ height: 44, width: "auto" }}
             />
           </div>
-          {copy?.outroBadge && (
-            <div
-              style={{
-                padding: "6px 20px",
-                borderRadius: 999,
-                background: "rgba(172, 43, 251, 0.18)",
-                border: "1.5px solid #ac2bfb",
-                color: "#e9b3ff",
-                fontSize: 20,
-                fontWeight: 800,
-                letterSpacing: "0.09em",
-                textTransform: "uppercase",
-              }}
-            >
-              {copy.outroBadge}
-            </div>
-          )}
+          <div
+            style={{
+              padding: "6px 20px",
+              borderRadius: 999,
+              background: "rgba(172, 43, 251, 0.18)",
+              border: "1.5px solid #ac2bfb",
+              color: "#e9b3ff",
+              fontSize: 20,
+              fontWeight: 800,
+              letterSpacing: "0.09em",
+              textTransform: "uppercase",
+            }}
+          >
+            {END_CARDS[endCard].badge}
+          </div>
           <div
             style={{
               padding: "14px 36px",
@@ -573,7 +573,7 @@ export const ScorelessFeedPromo: React.FC<ScorelessFeedPromoProps> = ({
               boxShadow: "0 12px 36px rgba(16, 185, 129, 0.5)",
             }}
           >
-            {copy?.outroCta ?? "Get Early Access"}
+            {END_CARDS[endCard].cta}
           </div>
         </div>
       )}

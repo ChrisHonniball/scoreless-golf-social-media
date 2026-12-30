@@ -52,7 +52,12 @@ const POSTS = [
   },
 ];
 
+const PLANS_POST = { out: "exports/beta-launch/images/post-4x5-plans.png", composition: "PlansPost" };
+
+/** Usage: node src/render-images.mjs [out-dir] [name ...] (default: every post into exports/). */
 async function main() {
+  const [outDir, ...names] = process.argv.slice(2);
+  const posts = [...POSTS, PLANS_POST].filter((p) => !names.length || names.includes(path.basename(p.out, ".png")));
   const publicDir = await fs.mkdtemp(path.join(os.tmpdir(), "sg-remotion-img-"));
   try {
     const brandDir = path.resolve("assets/brand");
@@ -61,8 +66,9 @@ async function main() {
       await fs.copyFile(path.join(brandDir, file), path.join(publicDir, "brand", file));
     }
 
-    for (let i = 0; i < POSTS.length; i++) {
-      const p = POSTS[i];
+    for (let i = 0; i < posts.length; i++) {
+      const p = posts[i];
+      if (!p.plate) continue;
       await execFileAsync("ffmpeg", [
         "-y",
         "-ss",
@@ -80,9 +86,9 @@ async function main() {
       publicDir,
     });
 
-    for (let i = 0; i < POSTS.length; i++) {
-      const p = POSTS[i];
-      const outPath = path.resolve(p.out);
+    for (let i = 0; i < posts.length; i++) {
+      const p = posts[i];
+      const outPath = path.resolve(outDir ? path.join(outDir, path.basename(p.out)) : p.out);
       await fs.mkdir(path.dirname(outPath), { recursive: true });
       const inputProps = {
         screenshotFile: `screen-${i}.png`,
@@ -93,7 +99,7 @@ async function main() {
       };
       const composition = await selectComposition({
         serveUrl,
-        id: "ImagePost",
+        id: p.composition ?? "ImagePost",
         inputProps,
       });
       await renderStill({

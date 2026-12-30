@@ -1,6 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 
+import { END_CARDS } from "./copy-presets";
+
 export type ImagePostProps = {
   screenshotFile: string;
   eyebrow: string;
@@ -172,6 +174,10 @@ export const ImagePost: React.FC<ImagePostProps> = ({
             style={{ height: 36, width: "auto" }}
           />
         </div>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 10 }}>
+        <div style={{ color: "#e9b3ff", fontSize: 18, fontWeight: 800, letterSpacing: "0.04em" }}>
+          {END_CARDS.live.badge}
+        </div>
         <div
           style={{
             padding: "13px 30px",
@@ -183,7 +189,8 @@ export const ImagePost: React.FC<ImagePostProps> = ({
             boxShadow: "0 10px 30px rgba(16, 185, 129, 0.45)",
           }}
         >
-          Get Early Access
+          {END_CARDS.live.cta}
+        </div>
         </div>
       </div>
     </AbsoluteFill>

@@ -12,7 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
-import { SIM_COPY_PRESETS } from "./copy-presets";
+import { END_CARDS, SIM_COPY_PRESETS, type EndCard } from "./copy-presets";
 import type { PromoEvent } from "./ScorelessPromo";
 
 export type SimPromoVariant = "works-in-sim" | "off-season";
@@ -25,6 +25,7 @@ export type ScorelessSimPromoProps = {
   events: PromoEvent[];
   variant?: SimPromoVariant;
   copyPreset?: string;
+  endCard?: EndCard;
   isFeed?: boolean;
 };
 
@@ -203,6 +204,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
   events,
   variant = "works-in-sim",
   copyPreset,
+  endCard = "live",
   isFeed = false,
 }) => {
   const frame = useCurrentFrame();
@@ -493,7 +495,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: isFeed ? 18 : 24,
+            gap: isFeed ? 14 : 16,
             opacity: outroProgress,
             transform: `translateY(${(1 - outroProgress) * 44}px)`,
             fontFamily:
@@ -519,6 +521,21 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
           </div>
           <div
             style={{
+              padding: "7px 22px",
+              borderRadius: 999,
+              background: "rgba(172, 43, 251, 0.18)",
+              border: "1.5px solid #ac2bfb",
+              color: "#e9b3ff",
+              fontSize: isFeed ? 20 : 22,
+              fontWeight: 800,
+              letterSpacing: "0.09em",
+              textTransform: "uppercase",
+            }}
+          >
+            {END_CARDS[endCard].badge}
+          </div>
+          <div
+            style={{
               padding: "16px 40px",
               borderRadius: 999,
               background: "linear-gradient(135deg, #10b981, #059669)",
@@ -528,7 +545,7 @@ export const ScorelessSimPromo: React.FC<ScorelessSimPromoProps> = ({
               boxShadow: "0 12px 36px rgba(16, 185, 129, 0.5)",
             }}
           >
-            Get Early Access
+            {END_CARDS[endCard].cta}
           </div>
         </div>
       )}

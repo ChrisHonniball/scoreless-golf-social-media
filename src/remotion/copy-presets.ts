@@ -1,3 +1,11 @@
+/** Closing card. "live" is the default; "countdown" is for posts before Jan 4, 2027. */
+export const END_CARDS = {
+  live: { badge: "Play Free at ScorelessGolf.com", cta: "Own Your Game" },
+  countdown: { badge: "Live Monday, Jan 4", cta: "Own Your Game" },
+};
+
+export type EndCard = keyof typeof END_CARDS;
+
 export type PromoCopyPreset = {
   hookEyebrow?: string;
   hookWords?: [string, string, string];
@@ -7,8 +15,6 @@ export type PromoCopyPreset = {
   winsTitle?: string;
   feelKicker?: string;
   feelTitle?: string;
-  outroBadge?: string;
-  outroCta?: string;
 };
 
 export type SimCopyPreset = {
@@ -39,10 +45,6 @@ export const PROMO_COPY_PRESETS: Record<string, PromoCopyPreset> = {
     winsKicker: "Small Wins",
     winsTitle: "Stack wins with one tap",
     feelTitle: "Capture your shining moments",
-  },
-  "launch-jan4": {
-    outroBadge: "Live Monday, Jan 4",
-    outroCta: "Own Your Game",
   },
   "paid-to-be-here": {
     hookWords: ["ENJOY", "THE", "WALK."],

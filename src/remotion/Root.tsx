@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 
 import { ImagePost, type ImagePostProps } from "./ImagePost";
+import { PlansPost } from "./PlansPost";
 import { ScorelessFeedPromo, type ScorelessFeedPromoProps } from "./ScorelessFeedPromo";
 import { ScorelessPromo, type ScorelessPromoProps } from "./ScorelessPromo";
 import { ScorelessSimPromo, type ScorelessSimPromoProps } from "./ScorelessSimPromo";
@@ -128,6 +129,7 @@ export const RemotionRoot: React.FC = () => {
           } satisfies ImagePostProps
         }
       />
+      <Composition id="PlansPost" component={PlansPost} durationInFrames={1} fps={30} width={1080} height={1350} />
     </>
   );
 };
