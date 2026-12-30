@@ -1,12 +1,12 @@
 # Launch queue (Jan 1 to Jan 17, 2027)
 
-status: awaiting Chris's approval. Nothing here is scheduled yet.
+status: scheduled
 
-All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8 (9 of 10 with the Dec 30 post; the 10th stays open as the fast lane). Media are drafts in `out/queue/`; on approval they move to `exports/launch/` and Drive `social/launch/`.
+Instagram and TikTok are scheduled in Buffer (2026-12-30), 9 of 10 per channel with the Dec 30 post; the 10th slot stays open as the fast lane. YouTube Shorts are not scheduled (Buffer Free refuses YouTube auto-publish): schedule them in YouTube Studio with the times, titles and text below. All times US Eastern.
 
 ## 01. Fri Jan 1: `01-jan01-career-trophies.mp4`
 
-- File: `out/queue/01-jan01-career-trophies.mp4`
+- File: `exports/launch/9x16/01-jan01-career-trophies.mp4`
 - YouTube title: New year, new wins 🏆
 - YouTube, 4:07 PM:
 
@@ -35,7 +35,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 02. Sun Jan 3: `02-jan03-founder-story.mp4`
 
-- File: `out/queue/02-jan03-founder-story.mp4`
+- File: `exports/launch/9x16/02-jan03-founder-story.mp4`
 - YouTube title: Live tomorrow: why I built ScorelessGolf
 - YouTube, 4:11 PM:
 
@@ -64,7 +64,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 03. Mon Jan 4: `03-jan04-were-live.mp4`
 
-- File: `out/queue/03-jan04-were-live.mp4`
+- File: `exports/launch/9x16/03-jan04-were-live.mp4`
 - YouTube title: ScorelessGolf is live ⛳
 - YouTube, 8:07 AM:
 
@@ -93,7 +93,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 04. Wed Jan 6: `04-jan06-home-sim.mp4`
 
-- File: `out/queue/04-jan06-home-sim.mp4`
+- File: `exports/launch/9x16/04-jan06-home-sim.mp4`
 - YouTube title: 20 minutes before work ⛳
 - YouTube, 4:03 PM:
 
@@ -122,7 +122,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 05. Thu Jan 7: `05-jan07-plans.png`
 
-- File: `out/queue/05-jan07-plans.png`
+- File: `exports/launch/images/05-jan07-plans.png`
 - Instagram, 6:09 PM:
 
   ```text
@@ -134,7 +134,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 06. Fri Jan 8: `06-jan08-confidence.mp4`
 
-- File: `out/queue/06-jan08-confidence.mp4`
+- File: `exports/launch/9x16/06-jan08-confidence.mp4`
 - YouTube title: Confidence comes from what worked
 - YouTube, 4:13 PM:
 
@@ -163,7 +163,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 07. Wed Jan 13: `07-jan13-twilight.mp4`
 
-- File: `out/queue/07-jan13-twilight.mp4`
+- File: `exports/launch/9x16/07-jan13-twilight.mp4`
 - YouTube title: Not every round is about the number
 - YouTube, 4:09 PM:
 
@@ -192,7 +192,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 08. Thu Jan 14: `08-jan14-trophies.png`
 
-- File: `out/queue/08-jan14-trophies.png`
+- File: `exports/launch/images/08-jan14-trophies.png`
 - Instagram, 6:19 PM:
 
   ```text
@@ -204,7 +204,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 09. Fri Jan 15: `09-jan15-great-shot.mp4`
 
-- File: `out/queue/09-jan15-great-shot.mp4`
+- File: `exports/launch/9x16/09-jan15-great-shot.mp4`
 - YouTube title: One great shot ⛳
 - YouTube, 4:17 PM:
 
@@ -225,7 +225,7 @@ All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8
 
 ## 10. Sun Jan 17: `10-jan17-once-a-month.mp4`
 
-- File: `out/queue/10-jan17-once-a-month.mp4`
+- File: `exports/launch/9x16/10-jan17-once-a-month.mp4`
 - YouTube title: Only play once a month?
 - YouTube, 4:11 PM:
 
