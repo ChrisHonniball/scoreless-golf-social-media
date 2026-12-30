@@ -1,8 +1,8 @@
-# Launch queue (Jan 1 to Jan 20, 2027)
+# Launch queue (Jan 1 to Jan 17, 2027)
 
 status: awaiting Chris's approval. Nothing here is scheduled yet.
 
-All times US Eastern. Slots per Buffer channel: Instagram 9, TikTok 9, YouTube 9. Media are drafts in `out/queue/`; on approval they move to `exports/launch/` and Drive `social/launch/`.
+All times US Eastern. Slots per Buffer channel: Instagram 8, TikTok 8, YouTube 8 (9 of 10 with the Dec 30 post; the 10th stays open as the fast lane). Media are drafts in `out/queue/`; on approval they move to `exports/launch/` and Drive `social/launch/`.
 
 ## 01. Fri Jan 1: `01-jan01-career-trophies.mp4`
 
@@ -214,14 +214,6 @@ All times US Eastern. Slots per Buffer channel: Instagram 9, TikTok 9, YouTube 9
   #golfmindset #golftips #golfers #scorelessgolf
   ```
 
-- Instagram, 6:07 PM:
-
-  ```text
-  Every round has a shot worth keeping. Find it, tap it, take it home. Link in bio.
-
-  #golfmindset #golftips #golfers #scorelessgolf
-  ```
-
 - TikTok, 7:03 PM:
 
   ```text
@@ -249,25 +241,4 @@ All times US Eastern. Slots per Buffer channel: Instagram 9, TikTok 9, YouTube 9
   Only play once a month? Celebrate the shots you flushed and enjoy every round you get. scorelessgolf.com
 
   #weekendgolfer #casualgolf #golffun #scorelessgolf
-  ```
-
-
-## 11. Wed Jan 20: `11-jan20-enjoy-the-walk.mp4`
-
-- File: `out/queue/11-jan20-enjoy-the-walk.mp4`
-- YouTube title: Enjoy the walk ⛳
-- YouTube, 4:07 PM:
-
-  ```text
-  You're out here, so enjoy the walk and remember the good shots. https://www.scorelessgolf.com
-
-  #weekendgolf #golflife #golfhumor #scorelessgolf
-  ```
-
-- TikTok, 7:09 PM:
-
-  ```text
-  You're out here, so enjoy the walk and remember the good shots. scorelessgolf.com
-
-  #weekendgolf #golflife #golfhumor #scorelessgolf
   ```

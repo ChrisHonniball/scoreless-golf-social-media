@@ -20,4 +20,4 @@ This repo is tracked on Mission Control's **Flight Deck** (`http://mission-contr
   - Weekly waves, clips, or captions ready for Chris's approval: `chris: review` (include direct Google Drive and `campaigns/<campaign>.md` links in the issue body so it lands under **Needs You** on Flight Deck).
   - Open campaign calls (start date, hook direction, channel swaps): `agent: discuss` (lands under **Discuss** with the quick-prompt button).
 - When Chris approves or closes a `chris: review` item in chat, remove `chris: review` (and close the issue if done) so Flight Deck clears automatically.
-- Once Chris approves a weekly wave, Claude schedules that wave in Buffer (up to 10 scheduled posts at once) and updates `campaigns/<campaign>.md` with `status: scheduled` and the scheduled dates.
+- Once Chris approves a weekly wave, Claude schedules that wave in Buffer (at most 9 scheduled per channel; the 10th slot stays open as the fast lane) and updates `campaigns/<campaign>.md` with `status: scheduled` and the scheduled dates.
