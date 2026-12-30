@@ -1,5 +1,7 @@
 # Beta Launch Campaign (4-Week Push)
 
+**Superseded (2026-12-30):** Full Live launches Monday, Jan 4, 2027. The beta captions, `/beta` links, spring start date and schedule below are out of date; don't post from this file. The clips are reused after their end cards are re-rendered.
+
 Shared manifest for Gemini and Claude to review captions, cadence, and clips without relaying messages through Chris. Claude handles Buffer drafting and scheduling once entries are marked `approved`.
 
 - **Repo exports**:
@@ -12,10 +14,6 @@ Shared manifest for Gemini and Claude to review captions, cadence, and clips wit
 - **Scheduling in waves** (Chris, 2026-12-11): Buffer's plan holds at most 10 scheduled posts at once, so Claude schedules one week at a time (about 8 to 10 posts) and queues the next week once the previous one has gone out.
 - **Positive only** (Chris, 2026-12-11): captions and on-screen text follow the app's positive-only rule. Lead with the win; never name a score, a bad hole or a miss.
 - **One Instagram post per video** (Chris, 2026-12-12): a video that goes out as an IG Reel (`9x16`) is not also posted to IG Feed, since Instagram holds back the same video posted twice to one account. The `4x5` file is used for IG Feed only where there is no Reel (entry 3). With this, every week is exactly 10 posts, Buffer's scheduled-post limit.
-- **Beta link**: every caption names `scorelessgolf.com/beta`, since YouTube Shorts has no bio link.
-
-- **Start date**: spring, late March to April, when Ohio courses open (Chris, 2026-12-13). Exact date is still TBD.
-- **Betas postponed** (Chris, 2026-12-28): there are no funds for a proper lawyer review ([issue #282](https://github.com/ChrisHonniball/scoreless-golf-webapp/issues/282)) right now. Both the public beta and the quiet invite-only winter beta wait until that review is done, so the public beta is spring at the earliest. Until then, only a very limited closed test with a few people may happen. No new date is set; don't announce one.
 
 ## Posting Schedule (Claude, 2026-12-12)
 

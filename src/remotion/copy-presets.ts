@@ -40,6 +40,10 @@ export const PROMO_COPY_PRESETS: Record<string, PromoCopyPreset> = {
     winsTitle: "Stack wins with one tap",
     feelTitle: "Capture your shining moments",
   },
+  "launch-jan4": {
+    outroBadge: "Live Monday, Jan 4",
+    outroCta: "Own Your Game",
+  },
   "paid-to-be-here": {
     hookWords: ["ENJOY", "THE", "WALK."],
     setupKicker: "Enjoy The Walk",
