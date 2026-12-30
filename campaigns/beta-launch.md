@@ -39,7 +39,7 @@ Review checkpoint: after week 2, Claude pulls Buffer post metrics per platform a
 ## Pre-Launch Teaser (Monday, Dec 21, 2026)
 
 ### 0. Coming Soon teaser (`beta-coming-soon`, Video)
-- **Status**: `sent`, now out of date. It announced a public beta date that has since been postponed (Chris, 2026-12-28). Don't repost or reuse either file; the 4x5 was never posted. Chris chose to hide the three posts by hand, with no correction post (2026-12-28).
+- **Status**: `sent`, now out of date. It announced a public beta date that has since been postponed (Chris, 2026-12-28). Don't repost or reuse either file; the 4x5 was never posted. Chris confirmed all three posts are deleted from the platforms, with no correction post (2026-12-30).
 - **Sent** (US Eastern, Monday Dec 21, 2026): [YouTube Short](https://www.youtube.com/shorts/AcQrOSBMXMQ) 4 PM, [Instagram Reel](https://www.instagram.com/reel/DhOnf-vtRK0/) 6 PM, [TikTok](https://www.tiktok.com/@scorelessgolf/video/7721912203070197006) 7 PM
 - **9x16**: `exports/beta-launch/9x16/tiktok-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/1CMU0ANqzORs5IUKIqWNerY_7o2ZgTE7D/view))
 - **4x5**: `exports/beta-launch/4x5/feed-4x5-beta-coming-soon.mp4` ([Drive](https://drive.google.com/file/d/149itqKrJrqOVrLxbK0k-_3hBnBtWG8tb/view))
