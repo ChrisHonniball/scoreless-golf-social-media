@@ -4,6 +4,8 @@ status: scheduled
 
 Instagram and TikTok are scheduled in Buffer (2026-12-30), 9 of 10 per channel with the Dec 30 post; the 10th slot stays open as the fast lane. All times US Eastern.
 
+X (scheduled 2026-12-31): posts 01 to 09 at their Instagram times (09 at its TikTok time), same media, the TikTok wording without hashtags. Post 10 is not on X yet (9-post cap).
+
 ## 01. Fri Jan 1: `01-jan01-career-trophies.mp4`
 
 - File: `exports/launch/9x16/01-jan01-career-trophies.mp4`
