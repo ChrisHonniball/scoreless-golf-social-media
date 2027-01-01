@@ -9,6 +9,12 @@
 - Iterating drafts and clean UI plates stay in gitignored `out/`. Only finalized, approved `.mp4` videos are promoted into `exports/<campaign>/9x16/` and `exports/<campaign>/4x5/` (tracked in Git) and mirrored to Google Drive under `ScorelessGolf/social/<campaign>/`.
 - Campaign manifests live in `campaigns/<campaign>.md` (tracked on `main`). Keep them strictly as the clean asset manifest (export paths, Drive links, final captions, and scheduled dates), never as a hidden to-do list.
 
+## Content principles (owner decided, 2027-01-01)
+
+- Lead with the relatable golfer moment ("that's literally me") in the first line or first 2 seconds, not app features. Never use shock, anger, or FOMO hooks.
+- Make clips and captions worth sending to a golf buddy or Saturday foursome. Don't ask for likes or comments.
+- Repeat what works: when a clip or angle outperforms in Buffer insights, build variations of that winning angle instead of starting from scratch each week.
+
 ## Mission Control & GitHub Queue SOP
 
 This repo is tracked on Mission Control's **Flight Deck** (`http://mission-control.localhost:3999/#deck`) via the shared `gh-issue-queue` workflow (`~/dotfiles/agents/skills/gh-issue-queue/queue.mjs`).
